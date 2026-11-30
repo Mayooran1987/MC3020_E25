@@ -6,8 +6,8 @@
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e26003cea8cd680ca0c55a263523d882.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.6.39">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.19">
 
   <meta name="author" content="Dr.&nbsp;Mine Çetinkaya-Rundel">
   <title>MC3020 - Probability and Statistics – LR: Prediction / classification</title>
@@ -17,10 +17,16 @@
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
   <style>
-    code{white-space: pre-wrap;}
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -29,8 +35,9 @@
       vertical-align: middle;
     }
     /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
     pre > code.sourceCode { white-space: pre; position: relative; }
-    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
     pre > code.sourceCode > span:empty { height: 1.2em; }
     .sourceCode { overflow: visible; }
     code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -41,7 +48,7 @@
     }
     @media print {
     pre > code.sourceCode { white-space: pre-wrap; }
-    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
     }
     pre.numberSource code
       { counter-reset: source-line 0; }
@@ -94,7 +101,7 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-d775e2b99e6b32ae1e27e5c386f3684e.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-f0594785aaed3d091f712140715742e2.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -203,7 +210,7 @@
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
-Dr.&nbsp;Mine Çetinkaya-Rundel 
+Dr.&nbsp;Mine Çetinkaya-Rundel
 </div>
 </div>
 </div>
@@ -216,25 +223,23 @@ Dr.&nbsp;Mine Çetinkaya-Rundel
 </section>
 <section id="topics" class="slide level2">
 <h2>Topics</h2>
-<div>
 <ul>
 <li>Bulding predictive logistic regression models</li>
 <li>Sensitivity and specificity</li>
 <li>Making classification decisions</li>
 </ul>
-</div>
 </section>
 <section id="computational-setup" class="slide level2">
 <h2>Computational setup</h2>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a></a><span class="co"># load packages</span></span>
-<span id="cb1-2"><a></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb1-3"><a></a><span class="fu">library</span>(tidymodels)</span>
-<span id="cb1-4"><a></a><span class="fu">library</span>(openintro)</span>
-<span id="cb1-5"><a></a><span class="fu">library</span>(knitr)</span>
-<span id="cb1-6"><a></a></span>
-<span id="cb1-7"><a></a><span class="co"># set default theme and larger font size for ggplot2</span></span>
-<span id="cb1-8"><a></a>ggplot2<span class="sc">::</span><span class="fu">theme_set</span>(ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">20</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="co"># load packages</span></span>
+<span id="cb1-2"><a aria-label="2"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-3"><a aria-label="3"></a><span class="fu">library</span>(tidymodels)</span>
+<span id="cb1-4"><a aria-label="4"></a><span class="fu">library</span>(openintro)</span>
+<span id="cb1-5"><a aria-label="5"></a><span class="fu">library</span>(knitr)</span>
+<span id="cb1-6"><a aria-label="6"></a></span>
+<span id="cb1-7"><a aria-label="7"></a><span class="co"># set default theme and larger font size for ggplot2</span></span>
+<span id="cb1-8"><a aria-label="8"></a>ggplot2<span class="sc">::</span><span class="fu">theme_set</span>(ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">20</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section></section>
 <section>
@@ -245,27 +250,25 @@ Dr.&nbsp;Mine Çetinkaya-Rundel
 <section id="openintroemail" class="slide level2 smaller">
 <h2><code>openintro::email</code></h2>
 <p>These data represent incoming emails for the first three months of 2012 for an email account.</p>
-<div>
 <ul>
 <li>Outcome: <code>spam</code> - Indicator for whether the email was spam.</li>
 <li>Predictors: <code>spam</code>, `<code>to_multiple</code>, <code>from</code>, <code>cc</code>, <code>sent_email</code>, <code>time</code>, <code>image</code>, <code>attach</code>, <code>dollar</code>, <code>winner</code>, <code>inherit</code>, <code>viagra</code>, <code>password</code>, <code>num_char</code>, <code>line_breaks</code>, <code>format</code>, <code>re_subj</code>, <code>exclaim_subj</code>, <code>urgent_subj</code>, <code>exclaim_mess</code>, <code>number</code>.</li>
 </ul>
-</div>
 <p>See <a href="http://openintrostat.github.io/openintro/reference/email.html">here</a> for more detailed information on the variables.</p>
 </section>
 <section id="training-and-testing-split" class="slide level2">
 <h2>Training and testing split</h2>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a></a><span class="co"># Fix random numbers by setting the seed </span></span>
-<span id="cb2-2"><a></a><span class="co"># Enables analysis to be reproducible when random numbers are used </span></span>
-<span id="cb2-3"><a></a><span class="fu">set.seed</span>(<span class="dv">1116</span>)</span>
-<span id="cb2-4"><a></a></span>
-<span id="cb2-5"><a></a><span class="co"># Put 75% of the data into the training set </span></span>
-<span id="cb2-6"><a></a>email_split <span class="ot">&lt;-</span> <span class="fu">initial_split</span>(email)</span>
-<span id="cb2-7"><a></a></span>
-<span id="cb2-8"><a></a><span class="co"># Create data frames for the two sets</span></span>
-<span id="cb2-9"><a></a>email_train <span class="ot">&lt;-</span> <span class="fu">training</span>(email_split)</span>
-<span id="cb2-10"><a></a>email_test  <span class="ot">&lt;-</span> <span class="fu">testing</span>(email_split)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="co"># Fix random numbers by setting the seed </span></span>
+<span id="cb2-2"><a aria-label="2"></a><span class="co"># Enables analysis to be reproducible when random numbers are used </span></span>
+<span id="cb2-3"><a aria-label="3"></a><span class="fu">set.seed</span>(<span class="dv">1116</span>)</span>
+<span id="cb2-4"><a aria-label="4"></a></span>
+<span id="cb2-5"><a aria-label="5"></a><span class="co"># Put 75% of the data into the training set </span></span>
+<span id="cb2-6"><a aria-label="6"></a>email_split <span class="ot">&lt;-</span> <span class="fu">initial_split</span>(email)</span>
+<span id="cb2-7"><a aria-label="7"></a></span>
+<span id="cb2-8"><a aria-label="8"></a><span class="co"># Create data frames for the two sets</span></span>
+<span id="cb2-9"><a aria-label="9"></a>email_train <span class="ot">&lt;-</span> <span class="fu">training</span>(email_split)</span>
+<span id="cb2-10"><a aria-label="10"></a>email_test  <span class="ot">&lt;-</span> <span class="fu">testing</span>(email_split)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="exploratory-analysis" class="slide level2">
@@ -290,11 +293,11 @@ Dr.&nbsp;Mine Çetinkaya-Rundel
 <section id="initiate-a-recipe" class="slide level2 smaller">
 <h2>Initiate a recipe</h2>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a></a>email_rec <span class="ot">&lt;-</span> <span class="fu">recipe</span>(</span>
-<span id="cb3-2"><a></a>  spam <span class="sc">~</span> .,          <span class="co"># formula</span></span>
-<span id="cb3-3"><a></a>  <span class="at">data =</span> email_train  <span class="co"># data to use for cataloging names and types of variables</span></span>
-<span id="cb3-4"><a></a>  )</span>
-<span id="cb3-5"><a></a><span class="fu">summary</span>(email_rec)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>email_rec <span class="ot">&lt;-</span> <span class="fu">recipe</span>(</span>
+<span id="cb3-2"><a aria-label="2"></a>  spam <span class="sc">~</span> .,          <span class="co"># formula</span></span>
+<span id="cb3-3"><a aria-label="3"></a>  <span class="at">data =</span> email_train  <span class="co"># data to use for cataloging names and types of variables</span></span>
+<span id="cb3-4"><a aria-label="4"></a>  )</span>
+<span id="cb3-5"><a aria-label="5"></a><span class="fu">summary</span>(email_rec)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-stdout">
@@ -328,8 +331,8 @@ Dr.&nbsp;Mine Çetinkaya-Rundel
 <section id="remove-certain-variables" class="slide level2">
 <h2>Remove certain variables</h2>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a></a>email_rec <span class="ot">&lt;-</span> email_rec <span class="sc">%&gt;%</span></span>
-<span id="cb5-2"><a></a>  <span class="fu">step_rm</span>(from, sent_email)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>email_rec <span class="ot">&lt;-</span> email_rec <span class="sc">%&gt;%</span></span>
+<span id="cb5-2"><a aria-label="2"></a>  <span class="fu">step_rm</span>(from, sent_email)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-stdout">
@@ -350,9 +353,9 @@ Delete terms from, sent_email</code></pre>
 <section id="feature-engineer-date" class="slide level2">
 <h2>Feature engineer date</h2>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a></a>email_rec <span class="ot">&lt;-</span> email_rec <span class="sc">%&gt;%</span></span>
-<span id="cb7-2"><a></a>  <span class="fu">step_date</span>(time, <span class="at">features =</span> <span class="fu">c</span>(<span class="st">"dow"</span>, <span class="st">"month"</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb7-3"><a></a>  <span class="fu">step_rm</span>(time)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>email_rec <span class="ot">&lt;-</span> email_rec <span class="sc">%&gt;%</span></span>
+<span id="cb7-2"><a aria-label="2"></a>  <span class="fu">step_date</span>(time, <span class="at">features =</span> <span class="fu">c</span>(<span class="st">"dow"</span>, <span class="st">"month"</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb7-3"><a aria-label="3"></a>  <span class="fu">step_rm</span>(time)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-stdout">
@@ -375,8 +378,8 @@ Delete terms time</code></pre>
 <section id="discretize-numeric-variables" class="slide level2">
 <h2>Discretize numeric variables</h2>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a></a>email_rec <span class="ot">&lt;-</span> email_rec <span class="sc">%&gt;%</span></span>
-<span id="cb9-2"><a></a>  <span class="fu">step_cut</span>(cc, attach, dollar, <span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>email_rec <span class="ot">&lt;-</span> email_rec <span class="sc">%&gt;%</span></span>
+<span id="cb9-2"><a aria-label="2"></a>  <span class="fu">step_cut</span>(cc, attach, dollar, <span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-stdout">
@@ -400,8 +403,8 @@ Cut numeric for cc, attach, dollar</code></pre>
 <section id="create-dummy-variables" class="slide level2">
 <h2>Create dummy variables</h2>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a></a>email_rec <span class="ot">&lt;-</span> email_rec <span class="sc">%&gt;%</span></span>
-<span id="cb11-2"><a></a>  <span class="fu">step_dummy</span>(<span class="fu">all_nominal</span>(), <span class="sc">-</span><span class="fu">all_outcomes</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>email_rec <span class="ot">&lt;-</span> email_rec <span class="sc">%&gt;%</span></span>
+<span id="cb11-2"><a aria-label="2"></a>  <span class="fu">step_dummy</span>(<span class="fu">all_nominal</span>(), <span class="sc">-</span><span class="fu">all_outcomes</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-stdout">
@@ -427,8 +430,8 @@ Dummy variables from all_nominal(), -all_outcomes()</code></pre>
 <h2>Remove zero variance variables</h2>
 <p>Variables that contain only a single value</p>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a></a>email_rec <span class="ot">&lt;-</span> email_rec <span class="sc">%&gt;%</span></span>
-<span id="cb13-2"><a></a>  <span class="fu">step_zv</span>(<span class="fu">all_predictors</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a>email_rec <span class="ot">&lt;-</span> email_rec <span class="sc">%&gt;%</span></span>
+<span id="cb13-2"><a aria-label="2"></a>  <span class="fu">step_zv</span>(<span class="fu">all_predictors</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-stdout">
@@ -454,13 +457,13 @@ Zero variance filter on all_predictors()</code></pre>
 <section id="all-in-one-place" class="slide level2">
 <h2>All in one place</h2>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a></a>email_rec <span class="ot">&lt;-</span> <span class="fu">recipe</span>(spam <span class="sc">~</span> ., <span class="at">data =</span> email_train) <span class="sc">%&gt;%</span></span>
-<span id="cb15-2"><a></a>  <span class="fu">step_rm</span>(from, sent_email) <span class="sc">%&gt;%</span></span>
-<span id="cb15-3"><a></a>  <span class="fu">step_date</span>(time, <span class="at">features =</span> <span class="fu">c</span>(<span class="st">"dow"</span>, <span class="st">"month"</span>)) <span class="sc">%&gt;%</span>               </span>
-<span id="cb15-4"><a></a>  <span class="fu">step_rm</span>(time) <span class="sc">%&gt;%</span></span>
-<span id="cb15-5"><a></a>  <span class="fu">step_cut</span>(cc, attach, dollar, <span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb15-6"><a></a>  <span class="fu">step_dummy</span>(<span class="fu">all_nominal_predictors</span>()) <span class="sc">%&gt;%</span></span>
-<span id="cb15-7"><a></a>  <span class="fu">step_zv</span>(<span class="fu">all_predictors</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a>email_rec <span class="ot">&lt;-</span> <span class="fu">recipe</span>(spam <span class="sc">~</span> ., <span class="at">data =</span> email_train) <span class="sc">%&gt;%</span></span>
+<span id="cb15-2"><a aria-label="2"></a>  <span class="fu">step_rm</span>(from, sent_email) <span class="sc">%&gt;%</span></span>
+<span id="cb15-3"><a aria-label="3"></a>  <span class="fu">step_date</span>(time, <span class="at">features =</span> <span class="fu">c</span>(<span class="st">"dow"</span>, <span class="st">"month"</span>)) <span class="sc">%&gt;%</span>               </span>
+<span id="cb15-4"><a aria-label="4"></a>  <span class="fu">step_rm</span>(time) <span class="sc">%&gt;%</span></span>
+<span id="cb15-5"><a aria-label="5"></a>  <span class="fu">step_cut</span>(cc, attach, dollar, <span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb15-6"><a aria-label="6"></a>  <span class="fu">step_dummy</span>(<span class="fu">all_nominal_predictors</span>()) <span class="sc">%&gt;%</span></span>
+<span id="cb15-7"><a aria-label="7"></a>  <span class="fu">step_zv</span>(<span class="fu">all_predictors</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section></section>
 <section>
@@ -471,9 +474,9 @@ Zero variance filter on all_predictors()</code></pre>
 <section id="define-model" class="slide level2">
 <h2>Define model</h2>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a></a>email_spec <span class="ot">&lt;-</span> <span class="fu">logistic_reg</span>() <span class="sc">%&gt;%</span> </span>
-<span id="cb16-2"><a></a>  <span class="fu">set_engine</span>(<span class="st">"glm"</span>)</span>
-<span id="cb16-3"><a></a>email_spec</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a>email_spec <span class="ot">&lt;-</span> <span class="fu">logistic_reg</span>() <span class="sc">%&gt;%</span> </span>
+<span id="cb16-2"><a aria-label="2"></a>  <span class="fu">set_engine</span>(<span class="st">"glm"</span>)</span>
+<span id="cb16-3"><a aria-label="3"></a>email_spec</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-stdout">
 <pre><code>Logistic Regression Model Specification (classification)
 
@@ -485,9 +488,9 @@ Computational engine: glm </code></pre>
 <h2>Define workflow</h2>
 <p><strong>Remember:</strong> Workflows bring together models and recipes so that they can be easily applied to both the training and test data.</p>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a></a>email_wflow <span class="ot">&lt;-</span> <span class="fu">workflow</span>() <span class="sc">%&gt;%</span> </span>
-<span id="cb18-2"><a></a>  <span class="fu">add_model</span>(email_spec) <span class="sc">%&gt;%</span> </span>
-<span id="cb18-3"><a></a>  <span class="fu">add_recipe</span>(email_rec)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-label="1"></a>email_wflow <span class="ot">&lt;-</span> <span class="fu">workflow</span>() <span class="sc">%&gt;%</span> </span>
+<span id="cb18-2"><a aria-label="2"></a>  <span class="fu">add_model</span>(email_spec) <span class="sc">%&gt;%</span> </span>
+<span id="cb18-3"><a aria-label="3"></a>  <span class="fu">add_recipe</span>(email_rec)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-stdout">
@@ -515,10 +518,10 @@ Computational engine: glm </code></pre>
 <section id="fit-model-to-training-data" class="slide level2 smaller">
 <h2>Fit model to training data</h2>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a></a>email_fit <span class="ot">&lt;-</span> email_wflow <span class="sc">%&gt;%</span> </span>
-<span id="cb20-2"><a></a>  <span class="fu">fit</span>(<span class="at">data =</span> email_train)</span>
-<span id="cb20-3"><a></a></span>
-<span id="cb20-4"><a></a><span class="fu">tidy</span>(email_fit) <span class="sc">%&gt;%</span> <span class="fu">print</span>(<span class="at">n =</span> <span class="dv">31</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a>email_fit <span class="ot">&lt;-</span> email_wflow <span class="sc">%&gt;%</span> </span>
+<span id="cb20-2"><a aria-label="2"></a>  <span class="fu">fit</span>(<span class="at">data =</span> email_train)</span>
+<span id="cb20-3"><a aria-label="3"></a></span>
+<span id="cb20-4"><a aria-label="4"></a><span class="fu">tidy</span>(email_fit) <span class="sc">%&gt;%</span> <span class="fu">print</span>(<span class="at">n =</span> <span class="dv">31</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-stdout">
 <pre><code># A tibble: 27 × 5
    term           estimate std.error statistic  p.value
@@ -561,9 +564,9 @@ Computational engine: glm </code></pre>
 <section id="make-predictions-for-test-data" class="slide level2">
 <h2>Make predictions for test data</h2>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a></a>email_pred <span class="ot">&lt;-</span> <span class="fu">predict</span>(email_fit, email_test, <span class="at">type =</span> <span class="st">"prob"</span>) <span class="sc">%&gt;%</span> </span>
-<span id="cb22-2"><a></a>  <span class="fu">bind_cols</span>(email_test) </span>
-<span id="cb22-3"><a></a>email_pred</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-label="1"></a>email_pred <span class="ot">&lt;-</span> <span class="fu">predict</span>(email_fit, email_test, <span class="at">type =</span> <span class="st">"prob"</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb22-2"><a aria-label="2"></a>  <span class="fu">bind_cols</span>(email_test) </span>
+<span id="cb22-3"><a aria-label="3"></a>email_pred</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-stdout">
 <pre><code># A tibble: 981 × 23
    .pred_0  .pred_1 spam  to_multiple from     cc sent_email time               
@@ -591,9 +594,9 @@ Computational engine: glm </code></pre>
 <p>Which of the following 10 emails will be misclassified?</p>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a></a>email_pred <span class="sc">%&gt;%</span></span>
-<span id="cb24-2"><a></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(.pred_1)) <span class="sc">%&gt;%</span></span>
-<span id="cb24-3"><a></a>  <span class="fu">select</span>(<span class="fu">contains</span>(<span class="st">"pred"</span>), spam)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-label="1"></a>email_pred <span class="sc">%&gt;%</span></span>
+<span id="cb24-2"><a aria-label="2"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(.pred_1)) <span class="sc">%&gt;%</span></span>
+<span id="cb24-3"><a aria-label="3"></a>  <span class="fu">select</span>(<span class="fu">contains</span>(<span class="st">"pred"</span>), spam)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-stdout">
 <pre><code># A tibble: 981 × 3
    .pred_0 .pred_1 spam 
@@ -701,13 +704,13 @@ Computational engine: glm </code></pre>
 <div class="columns">
 <div class="column" style="width:40%;">
 <div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a></a>email_pred <span class="sc">%&gt;%</span></span>
-<span id="cb26-2"><a></a>  <span class="fu">roc_curve</span>(</span>
-<span id="cb26-3"><a></a>    <span class="at">truth =</span> spam,</span>
-<span id="cb26-4"><a></a>    .pred_1,</span>
-<span id="cb26-5"><a></a>    <span class="at">event_level =</span> <span class="st">"second"</span></span>
-<span id="cb26-6"><a></a>  ) <span class="sc">%&gt;%</span></span>
-<span id="cb26-7"><a></a>  <span class="fu">autoplot</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-label="1"></a>email_pred <span class="sc">%&gt;%</span></span>
+<span id="cb26-2"><a aria-label="2"></a>  <span class="fu">roc_curve</span>(</span>
+<span id="cb26-3"><a aria-label="3"></a>    <span class="at">truth =</span> spam,</span>
+<span id="cb26-4"><a aria-label="4"></a>    .pred_1,</span>
+<span id="cb26-5"><a aria-label="5"></a>    <span class="at">event_level =</span> <span class="st">"second"</span></span>
+<span id="cb26-6"><a aria-label="6"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb26-7"><a aria-label="7"></a>  <span class="fu">autoplot</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div><div class="column" style="width:60%;">
 <div class="cell" data-layout-align="center">
@@ -726,12 +729,12 @@ Computational engine: glm </code></pre>
 <section id="roc-curve-under-the-hood" class="slide level2">
 <h2>ROC curve, under the hood</h2>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a></a>email_pred <span class="sc">%&gt;%</span></span>
-<span id="cb27-2"><a></a>  <span class="fu">roc_curve</span>(</span>
-<span id="cb27-3"><a></a>    <span class="at">truth =</span> spam,</span>
-<span id="cb27-4"><a></a>    .pred_1,</span>
-<span id="cb27-5"><a></a>    <span class="at">event_level =</span> <span class="st">"second"</span></span>
-<span id="cb27-6"><a></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-label="1"></a>email_pred <span class="sc">%&gt;%</span></span>
+<span id="cb27-2"><a aria-label="2"></a>  <span class="fu">roc_curve</span>(</span>
+<span id="cb27-3"><a aria-label="3"></a>    <span class="at">truth =</span> spam,</span>
+<span id="cb27-4"><a aria-label="4"></a>    .pred_1,</span>
+<span id="cb27-5"><a aria-label="5"></a>    <span class="at">event_level =</span> <span class="st">"second"</span></span>
+<span id="cb27-6"><a aria-label="6"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-stdout">
 <pre><code># A tibble: 981 × 3
     .threshold specificity sensitivity
@@ -757,12 +760,12 @@ Computational engine: glm </code></pre>
 <section id="evaluate-the-performance-1" class="slide level2">
 <h2>Evaluate the performance</h2>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a></a>email_pred <span class="sc">%&gt;%</span></span>
-<span id="cb29-2"><a></a>  <span class="fu">roc_auc</span>(</span>
-<span id="cb29-3"><a></a>    <span class="at">truth =</span> spam,</span>
-<span id="cb29-4"><a></a>    .pred_1,</span>
-<span id="cb29-5"><a></a>    <span class="at">event_level =</span> <span class="st">"second"</span></span>
-<span id="cb29-6"><a></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a aria-label="1"></a>email_pred <span class="sc">%&gt;%</span></span>
+<span id="cb29-2"><a aria-label="2"></a>  <span class="fu">roc_auc</span>(</span>
+<span id="cb29-3"><a aria-label="3"></a>    <span class="at">truth =</span> spam,</span>
+<span id="cb29-4"><a aria-label="4"></a>    .pred_1,</span>
+<span id="cb29-5"><a aria-label="5"></a>    <span class="at">event_level =</span> <span class="st">"second"</span></span>
+<span id="cb29-6"><a aria-label="6"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-stdout">
 <pre><code># A tibble: 1 × 3
   .metric .estimator .estimate
@@ -811,16 +814,16 @@ Computational engine: glm </code></pre>
 </div>
 <div id="tabset-1-2">
 <div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a></a>cutoff_prob <span class="ot">&lt;-</span> <span class="fl">0.5</span></span>
-<span id="cb31-2"><a></a>email_pred <span class="sc">%&gt;%</span></span>
-<span id="cb31-3"><a></a>  <span class="fu">mutate</span>(</span>
-<span id="cb31-4"><a></a>    <span class="at">spam_pred =</span> <span class="fu">as_factor</span>(<span class="fu">if_else</span>(.pred_1 <span class="sc">&gt;=</span> cutoff_prob, <span class="dv">1</span>, <span class="dv">0</span>)),</span>
-<span id="cb31-5"><a></a>    <span class="at">spam      =</span> <span class="fu">if_else</span>(spam <span class="sc">==</span> <span class="dv">1</span>, <span class="st">"Email is spam"</span>, <span class="st">"Email is not spam"</span>),</span>
-<span id="cb31-6"><a></a>    <span class="at">spam_pred =</span> <span class="fu">if_else</span>(spam_pred <span class="sc">==</span> <span class="dv">1</span>, <span class="st">"Email classified as spam"</span>, <span class="st">"Email classified as not spam"</span>)</span>
-<span id="cb31-7"><a></a>    ) <span class="sc">%&gt;%</span></span>
-<span id="cb31-8"><a></a>  <span class="fu">count</span>(spam_pred, spam) <span class="sc">%&gt;%</span></span>
-<span id="cb31-9"><a></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> spam, <span class="at">values_from =</span> n) <span class="sc">%&gt;%</span></span>
-<span id="cb31-10"><a></a>  <span class="fu">kable</span>(<span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">""</span>, <span class="st">"Email is not spam"</span>, <span class="st">"Email is spam"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a aria-label="1"></a>cutoff_prob <span class="ot">&lt;-</span> <span class="fl">0.5</span></span>
+<span id="cb31-2"><a aria-label="2"></a>email_pred <span class="sc">%&gt;%</span></span>
+<span id="cb31-3"><a aria-label="3"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb31-4"><a aria-label="4"></a>    <span class="at">spam_pred =</span> <span class="fu">as_factor</span>(<span class="fu">if_else</span>(.pred_1 <span class="sc">&gt;=</span> cutoff_prob, <span class="dv">1</span>, <span class="dv">0</span>)),</span>
+<span id="cb31-5"><a aria-label="5"></a>    <span class="at">spam      =</span> <span class="fu">if_else</span>(spam <span class="sc">==</span> <span class="dv">1</span>, <span class="st">"Email is spam"</span>, <span class="st">"Email is not spam"</span>),</span>
+<span id="cb31-6"><a aria-label="6"></a>    <span class="at">spam_pred =</span> <span class="fu">if_else</span>(spam_pred <span class="sc">==</span> <span class="dv">1</span>, <span class="st">"Email classified as spam"</span>, <span class="st">"Email classified as not spam"</span>)</span>
+<span id="cb31-7"><a aria-label="7"></a>    ) <span class="sc">%&gt;%</span></span>
+<span id="cb31-8"><a aria-label="8"></a>  <span class="fu">count</span>(spam_pred, spam) <span class="sc">%&gt;%</span></span>
+<span id="cb31-9"><a aria-label="9"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> spam, <span class="at">values_from =</span> n) <span class="sc">%&gt;%</span></span>
+<span id="cb31-10"><a aria-label="10"></a>  <span class="fu">kable</span>(<span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">""</span>, <span class="st">"Email is not spam"</span>, <span class="st">"Email is spam"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -830,9 +833,9 @@ Computational engine: glm </code></pre>
 <h2>Confusion matrix</h2>
 <p>Cross-tabulation of observed and predicted classes:</p>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a></a>email_pred <span class="sc">%&gt;%</span></span>
-<span id="cb32-2"><a></a>  <span class="fu">mutate</span>(<span class="at">spam_predicted =</span> <span class="fu">as_factor</span>(<span class="fu">if_else</span>(.pred_1 <span class="sc">&gt;=</span> cutoff_prob, <span class="dv">1</span>, <span class="dv">0</span>))) <span class="sc">%&gt;%</span></span>
-<span id="cb32-3"><a></a>  <span class="fu">conf_mat</span>(<span class="at">truth =</span> spam, <span class="at">estimate =</span> spam_predicted)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-label="1"></a>email_pred <span class="sc">%&gt;%</span></span>
+<span id="cb32-2"><a aria-label="2"></a>  <span class="fu">mutate</span>(<span class="at">spam_predicted =</span> <span class="fu">as_factor</span>(<span class="fu">if_else</span>(.pred_1 <span class="sc">&gt;=</span> cutoff_prob, <span class="dv">1</span>, <span class="dv">0</span>))) <span class="sc">%&gt;%</span></span>
+<span id="cb32-3"><a aria-label="3"></a>  <span class="fu">conf_mat</span>(<span class="at">truth =</span> spam, <span class="at">estimate =</span> spam_predicted)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-stdout">
 <pre><code>          Truth
 Prediction   0   1
@@ -880,16 +883,16 @@ Prediction   0   1
 </div>
 <div id="tabset-2-2">
 <div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a></a>cutoff_prob <span class="ot">&lt;-</span> <span class="fl">0.25</span></span>
-<span id="cb34-2"><a></a>email_pred <span class="sc">%&gt;%</span></span>
-<span id="cb34-3"><a></a>  <span class="fu">mutate</span>(</span>
-<span id="cb34-4"><a></a>    <span class="at">spam_pred =</span> <span class="fu">as_factor</span>(<span class="fu">if_else</span>(.pred_1 <span class="sc">&gt;=</span> cutoff_prob, <span class="dv">1</span>, <span class="dv">0</span>)),</span>
-<span id="cb34-5"><a></a>    <span class="at">spam      =</span> <span class="fu">if_else</span>(spam <span class="sc">==</span> <span class="dv">1</span>, <span class="st">"Email is spam"</span>, <span class="st">"Email is not spam"</span>),</span>
-<span id="cb34-6"><a></a>    <span class="at">spam_pred =</span> <span class="fu">if_else</span>(spam_pred <span class="sc">==</span> <span class="dv">1</span>, <span class="st">"Email classified as spam"</span>, <span class="st">"Email classified as not spam"</span>)</span>
-<span id="cb34-7"><a></a>    ) <span class="sc">%&gt;%</span></span>
-<span id="cb34-8"><a></a>  <span class="fu">count</span>(spam_pred, spam) <span class="sc">%&gt;%</span></span>
-<span id="cb34-9"><a></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> spam, <span class="at">values_from =</span> n) <span class="sc">%&gt;%</span></span>
-<span id="cb34-10"><a></a>  <span class="fu">kable</span>(<span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">""</span>, <span class="st">"Email is not spam"</span>, <span class="st">"Email is spam"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a aria-label="1"></a>cutoff_prob <span class="ot">&lt;-</span> <span class="fl">0.25</span></span>
+<span id="cb34-2"><a aria-label="2"></a>email_pred <span class="sc">%&gt;%</span></span>
+<span id="cb34-3"><a aria-label="3"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb34-4"><a aria-label="4"></a>    <span class="at">spam_pred =</span> <span class="fu">as_factor</span>(<span class="fu">if_else</span>(.pred_1 <span class="sc">&gt;=</span> cutoff_prob, <span class="dv">1</span>, <span class="dv">0</span>)),</span>
+<span id="cb34-5"><a aria-label="5"></a>    <span class="at">spam      =</span> <span class="fu">if_else</span>(spam <span class="sc">==</span> <span class="dv">1</span>, <span class="st">"Email is spam"</span>, <span class="st">"Email is not spam"</span>),</span>
+<span id="cb34-6"><a aria-label="6"></a>    <span class="at">spam_pred =</span> <span class="fu">if_else</span>(spam_pred <span class="sc">==</span> <span class="dv">1</span>, <span class="st">"Email classified as spam"</span>, <span class="st">"Email classified as not spam"</span>)</span>
+<span id="cb34-7"><a aria-label="7"></a>    ) <span class="sc">%&gt;%</span></span>
+<span id="cb34-8"><a aria-label="8"></a>  <span class="fu">count</span>(spam_pred, spam) <span class="sc">%&gt;%</span></span>
+<span id="cb34-9"><a aria-label="9"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> spam, <span class="at">values_from =</span> n) <span class="sc">%&gt;%</span></span>
+<span id="cb34-10"><a aria-label="10"></a>  <span class="fu">kable</span>(<span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">""</span>, <span class="st">"Email is not spam"</span>, <span class="st">"Email is spam"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -934,16 +937,16 @@ Prediction   0   1
 </div>
 <div id="tabset-3-2">
 <div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a></a>cutoff_prob <span class="ot">&lt;-</span> <span class="fl">0.75</span></span>
-<span id="cb35-2"><a></a>email_pred <span class="sc">%&gt;%</span></span>
-<span id="cb35-3"><a></a>  <span class="fu">mutate</span>(</span>
-<span id="cb35-4"><a></a>    <span class="at">spam_pred =</span> <span class="fu">as_factor</span>(<span class="fu">if_else</span>(.pred_1 <span class="sc">&gt;=</span> cutoff_prob, <span class="dv">1</span>, <span class="dv">0</span>)),</span>
-<span id="cb35-5"><a></a>    <span class="at">spam      =</span> <span class="fu">if_else</span>(spam <span class="sc">==</span> <span class="dv">1</span>, <span class="st">"Email is spam"</span>, <span class="st">"Email is not spam"</span>),</span>
-<span id="cb35-6"><a></a>    <span class="at">spam_pred =</span> <span class="fu">if_else</span>(spam_pred <span class="sc">==</span> <span class="dv">1</span>, <span class="st">"Email classified as spam"</span>, <span class="st">"Email classified as not spam"</span>)</span>
-<span id="cb35-7"><a></a>    ) <span class="sc">%&gt;%</span></span>
-<span id="cb35-8"><a></a>  <span class="fu">count</span>(spam_pred, spam) <span class="sc">%&gt;%</span></span>
-<span id="cb35-9"><a></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> spam, <span class="at">values_from =</span> n) <span class="sc">%&gt;%</span></span>
-<span id="cb35-10"><a></a>  <span class="fu">kable</span>(<span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">""</span>, <span class="st">"Email is not spam"</span>, <span class="st">"Email is spam"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a aria-label="1"></a>cutoff_prob <span class="ot">&lt;-</span> <span class="fl">0.75</span></span>
+<span id="cb35-2"><a aria-label="2"></a>email_pred <span class="sc">%&gt;%</span></span>
+<span id="cb35-3"><a aria-label="3"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb35-4"><a aria-label="4"></a>    <span class="at">spam_pred =</span> <span class="fu">as_factor</span>(<span class="fu">if_else</span>(.pred_1 <span class="sc">&gt;=</span> cutoff_prob, <span class="dv">1</span>, <span class="dv">0</span>)),</span>
+<span id="cb35-5"><a aria-label="5"></a>    <span class="at">spam      =</span> <span class="fu">if_else</span>(spam <span class="sc">==</span> <span class="dv">1</span>, <span class="st">"Email is spam"</span>, <span class="st">"Email is not spam"</span>),</span>
+<span id="cb35-6"><a aria-label="6"></a>    <span class="at">spam_pred =</span> <span class="fu">if_else</span>(spam_pred <span class="sc">==</span> <span class="dv">1</span>, <span class="st">"Email classified as spam"</span>, <span class="st">"Email classified as not spam"</span>)</span>
+<span id="cb35-7"><a aria-label="7"></a>    ) <span class="sc">%&gt;%</span></span>
+<span id="cb35-8"><a aria-label="8"></a>  <span class="fu">count</span>(spam_pred, spam) <span class="sc">%&gt;%</span></span>
+<span id="cb35-9"><a aria-label="9"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> spam, <span class="at">values_from =</span> n) <span class="sc">%&gt;%</span></span>
+<span id="cb35-10"><a aria-label="10"></a>  <span class="fu">kable</span>(<span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">""</span>, <span class="st">"Email is not spam"</span>, <span class="st">"Email is spam"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -1147,7 +1150,7 @@ Prediction   0   1
         margin: 0.1,
 
         math: {
-          mathjax: 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js',
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
           config: 'TeX-AMS_HTML-full',
           tex2jax: {
             inlineMath: [['\\(','\\)']],
@@ -1258,190 +1261,173 @@ Prediction   0   1
     
 
     <script id="quarto-html-after-body" type="application/javascript">
-    window.document.addEventListener("DOMContentLoaded", function (event) {
-      const toggleBodyColorMode = (bsSheetEl) => {
-        const mode = bsSheetEl.getAttribute("data-mode");
-        const bodyEl = window.document.querySelector("body");
-        if (mode === "dark") {
-          bodyEl.classList.add("quarto-dark");
-          bodyEl.classList.remove("quarto-light");
-        } else {
-          bodyEl.classList.add("quarto-light");
-          bodyEl.classList.remove("quarto-dark");
-        }
-      }
-      const toggleBodyColorPrimary = () => {
-        const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
-        if (bsSheetEl) {
-          toggleBodyColorMode(bsSheetEl);
-        }
-      }
-      toggleBodyColorPrimary();  
-      const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
-      tabsets.forEach(function(tabset) {
-        const tabby = new Tabby('#' + tabset.id);
-      });
-      const isCodeAnnotation = (el) => {
-        for (const clz of el.classList) {
-          if (clz.startsWith('code-annotation-')) {                     
-            return true;
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
           }
+          return false;
         }
-        return false;
-      }
-      const onCopySuccess = function(e) {
-        // button target
-        const button = e.trigger;
-        // don't keep focus
-        button.blur();
-        // flash "checked"
-        button.classList.add('code-copy-button-checked');
-        var currentTitle = button.getAttribute("title");
-        button.setAttribute("title", "Copied!");
-        let tooltip;
-        if (window.bootstrap) {
-          button.setAttribute("data-bs-toggle", "tooltip");
-          button.setAttribute("data-bs-placement", "left");
-          button.setAttribute("data-bs-title", "Copied!");
-          tooltip = new bootstrap.Tooltip(button, 
-            { trigger: "manual", 
-              customClass: "code-copy-button-tooltip",
-              offset: [0, -8]});
-          tooltip.show();    
-        }
-        setTimeout(function() {
-          if (tooltip) {
-            tooltip.hide();
-            button.removeAttribute("data-bs-title");
-            button.removeAttribute("data-bs-toggle");
-            button.removeAttribute("data-bs-placement");
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
           }
-          button.setAttribute("title", currentTitle);
-          button.classList.remove('code-copy-button-checked');
-        }, 1000);
-        // clear code selection
-        e.clearSelection();
-      }
-      const getTextToCopy = function(trigger) {
-          const codeEl = trigger.previousElementSibling.cloneNode(true);
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
           for (const childEl of codeEl.children) {
             if (isCodeAnnotation(childEl)) {
               childEl.remove();
             }
           }
           return codeEl.innerText;
-      }
-      const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-        text: getTextToCopy
-      });
-      clipboard.on('success', onCopySuccess);
-      if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-        const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-          text: getTextToCopy,
-          container: window.document.getElementById('quarto-embedded-source-code-modal')
-        });
-        clipboardModal.on('success', onCopySuccess);
-      }
-        var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
-        var mailtoRegex = new RegExp(/^mailto:/);
-          var filterRegex = new RegExp("https:\/\/mayooran1987\.github\.io\/MC3020_E25\/");
-        var isInternal = (href) => {
-            return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
         }
-        // Inspect non-navigation links and adorn them if external
-     	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
-        for (var i=0; i<links.length; i++) {
-          const link = links[i];
-          if (!isInternal(link.href)) {
-            // undo the damage that might have been done by quarto-nav.js in the case of
-            // links that we want to consider external
-            if (link.dataset.originalHref !== undefined) {
-              link.href = link.dataset.originalHref;
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/mayooran1987\.github\.io\/MC3020_E25\/");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
             }
           }
-        }
-      function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-        const config = {
-          allowHTML: true,
-          maxWidth: 500,
-          delay: 100,
-          arrow: false,
-          appendTo: function(el) {
-              return el.closest('section.slide') || el.parentElement;
-          },
-          interactive: true,
-          interactiveBorder: 10,
-          theme: 'light-border',
-          placement: 'bottom-start',
-        };
-        if (contentFn) {
-          config.content = contentFn;
-        }
-        if (onTriggerFn) {
-          config.onTrigger = onTriggerFn;
-        }
-        if (onUntriggerFn) {
-          config.onUntrigger = onUntriggerFn;
-        }
-          config['offset'] = [0,0];
-          config['maxWidth'] = 700;
-        window.tippy(el, config); 
-      }
-      const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-      for (var i=0; i<noterefs.length; i++) {
-        const ref = noterefs[i];
-        tippyHover(ref, function() {
-          // use id or data attribute instead here
-          let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-          try { href = new URL(href).hash; } catch {}
-          const id = href.replace(/^#\/?/, "");
-          const note = window.document.getElementById(id);
-          if (note) {
-            return note.innerHTML;
-          } else {
-            return "";
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
           }
-        });
-      }
-      const findCites = (el) => {
-        const parentEl = el.parentElement;
-        if (parentEl) {
-          const cites = parentEl.dataset.cites;
-          if (cites) {
-            return {
-              el,
-              cites: cites.split(' ')
-            };
-          } else {
-            return findCites(el.parentElement)
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
           }
-        } else {
-          return undefined;
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
         }
-      };
-      var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-      for (var i=0; i<bibliorefs.length; i++) {
-        const ref = bibliorefs[i];
-        const citeInfo = findCites(ref);
-        if (citeInfo) {
-          tippyHover(citeInfo.el, function() {
-            var popup = window.document.createElement('div');
-            citeInfo.cites.forEach(function(cite) {
-              var citeDiv = window.document.createElement('div');
-              citeDiv.classList.add('hanging-indent');
-              citeDiv.classList.add('csl-entry');
-              var biblioDiv = window.document.getElementById('ref-' + cite);
-              if (biblioDiv) {
-                citeDiv.innerHTML = biblioDiv.innerHTML;
-              }
-              popup.appendChild(citeDiv);
-            });
-            return popup.innerHTML;
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
           });
         }
-      }
-    });
-    </script>
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
     
 
 </body></html>
