@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Week 2 (07-12-26 to 11-12-26) – MC3020 - Probability and Statistics</title>
+<title>week-2 – MC3020 - Probability and Statistics</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -19,6 +19,40 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -70,8 +104,37 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
-<meta property="og:title" content="Week 2 (07-12-26 to 11-12-26) – MC3020 - Probability and Statistics">
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="MC3020 - Probability and Statistics">
 <meta property="og:description" content="Homepage for MC3020 - Probability and Statistics at University of Jaffna.">
 <meta property="og:site_name" content="MC3020 - Probability and Statistics">
 </head>
@@ -329,34 +392,39 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#prepare" id="toc-prepare" class="nav-link active" data-scroll-target="#prepare">Prepare</a></li>
+  <li><a href="#title-week-2-07-12-26-to-11-12-26" id="toc-title-week-2-07-12-26-to-11-12-26" class="nav-link active" data-scroll-target="#title-week-2-07-12-26-to-11-12-26">title: “Week 2 (07-12-26 to 11-12-26)”</a></li>
+  <li><a href="#prepare" id="toc-prepare" class="nav-link" data-scroll-target="#prepare">Prepare</a></li>
   <li><a href="#participate" id="toc-participate" class="nav-link" data-scroll-target="#participate">Participate</a></li>
-  <li><a href="#practice" id="toc-practice" class="nav-link" data-scroll-target="#practice">Practice</a></li>
+  <li><a href="#practice-problems" id="toc-practice-problems" class="nav-link" data-scroll-target="#practice-problems">📋 Practice Problems</a>
+  <ul class="collapse">
+  <li><a href="#problem-1" id="toc-problem-1" class="nav-link" data-scroll-target="#problem-1">Problem 1</a></li>
+  <li><a href="#problem-2" id="toc-problem-2" class="nav-link" data-scroll-target="#problem-2">Problem 2</a></li>
+  <li><a href="#problem-3" id="toc-problem-3" class="nav-link" data-scroll-target="#problem-3">Problem 3</a></li>
+  <li><a href="#problem-4" id="toc-problem-4" class="nav-link" data-scroll-target="#problem-4">Problem 4</a></li>
+  <li><a href="#problem-5" id="toc-problem-5" class="nav-link" data-scroll-target="#problem-5">Problem 5</a></li>
+  <li><a href="#problem-6" id="toc-problem-6" class="nav-link" data-scroll-target="#problem-6">Problem 6</a></li>
+  <li><a href="#problem-7" id="toc-problem-7" class="nav-link" data-scroll-target="#problem-7">Problem 7</a></li>
+  <li><a href="#problem-8" id="toc-problem-8" class="nav-link" data-scroll-target="#problem-8">Problem 8</a></li>
+  <li><a href="#problem-9" id="toc-problem-9" class="nav-link" data-scroll-target="#problem-9">Problem 9</a></li>
+  <li><a href="#problem-10" id="toc-problem-10" class="nav-link" data-scroll-target="#problem-10">Problem 10</a></li>
+  </ul></li>
+  <li><a href="#additional-problems" id="toc-additional-problems" class="nav-link" data-scroll-target="#additional-problems">📋 Additional Problems</a>
+  <ul class="collapse">
+  <li><a href="#week-02-exercises" id="toc-week-02-exercises" class="nav-link" data-scroll-target="#week-02-exercises">Week 02 Exercises</a></li>
+  <li><a href="#past-papers-questions" id="toc-past-papers-questions" class="nav-link" data-scroll-target="#past-papers-questions">Past Papers Questions</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/Mayooran1987/MC3020_E25/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content column-body" id="quarto-document-content">
-
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../weeks/week-1.html">Weekly materials</a></li><li class="breadcrumb-item"><a href="../weeks/week-2.html">Week 2</a></li></ol></nav>
-<div class="quarto-title">
-<h1 class="title">Week 2 (07-12-26 to 11-12-26)</h1>
-</div>
+<main class="content column-body" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../weeks/week-1.html">Weekly materials</a></li><li class="breadcrumb-item"><a href="../weeks/week-2.html">Week 2</a></li></ol></nav></header>
 
 
 
-<div class="quarto-title-meta column-body">
 
-    
-  
-    
-  </div>
-  
-
-
-</header>
-
-
+<section id="title-week-2-07-12-26-to-11-12-26" class="level2">
+<h2 class="anchored" data-anchor-id="title-week-2-07-12-26-to-11-12-26">title: “Week 2 (07-12-26 to 11-12-26)”</h2>
+</section>
 <section id="prepare" class="level2">
 <h2 class="anchored" data-anchor-id="prepare">Prepare</h2>
 <p>📖 Read the <a href="..\course-syllabus.html">syllabus</a></p>
@@ -364,99 +432,921 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="participate" class="level2">
 <h2 class="anchored" data-anchor-id="participate">Participate</h2>
-<p>🖥️ <a href="https://github.com/Mayooran1987/MC3020_E24/raw/main/Lect_2.pptx">Lecture 2</a> - Discrete Probability Distributions</p>
-<iframe src="https://view.officeapps.live.com/op/embed.aspx?src=https%3A%2F%2Fraw%2Egithubusercontent%2Ecom%3A443%2FMayooran1987%2FMC3020%5FE25%2Frefs%2Fheads%2Fmain%2FLect%5F2%2Epptx&amp;wdAr=1.3333333333333333" width="1026px" height="793px" frameborder="0">This is an embedded <a target="_blank" href="https://office.com">Microsoft Office</a> presentation, powered by <a target="_blank" href="https://office.com/webapps">Office</a>.</iframe>
-<p>🖥️ <a href="https://github.com/Mayooran1987/MC3020_E25/raw/main/Statistical_table_MC3020.pdf">Statistical Table</a> - Statistical Table for probability estimations.</p>
-<p>🖥️ <a href="https://github.com/Mayooran1987/MC3020_E25/raw/main/Lect_1.pptx">Lecture 1</a> - Introduction to Probability</p>
+<p>🖥️ <a href="https://github.com/Mayooran1987/MC3020_E24/raw/main/Lect_2_E25.pdf">Lecture 2</a> - Discrete Probability Distributions</p>
+<iframe src="https://docs.google.com/viewer?url=https://raw.githubusercontent.com/Mayooran1987/MC3020_E25/main/Lect_2_E25.pdf&amp;embedded=true" width="100%" height="793px" frameborder="0"></iframe>
+<p>🖥️ <a href="https://github.com/Mayooran1987/MC3020_E24/raw/main/Statistical_table_MC3020.pdf">Statistical Table</a> - Statistical Table for probability estimations.</p>
+<p>🖥️ <a href="https://github.com/Mayooran1987/MC3020_E24/raw/main/Lect_1.pptx">Lecture 1</a> - Introduction to Probability</p>
+<style>
+.solution-box {
+  display: none;
+  margin-top: 10px;
+  padding: 15px;
+  border-left: 4px solid #2b6cb0;
+  background-color: #f8fafc;
+  border-radius: 4px;
+}
+.unlocked .solution-box {
+  display: block;
+}
+.password-panel {
+  background-color: #edf2f7;
+  padding: 15px 20px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e0;
+  margin: 20px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.password-panel input {
+  padding: 8px 12px;
+  border: 1px solid #a0aec0;
+  border-radius: 4px;
+  font-size: 14px;
+}
+.password-panel button {
+  padding: 8px 16px;
+  background-color: #2b6cb0;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.password-panel button:hover {
+  background-color: #2c5282;
+}
+.password-status {
+  font-size: 14px;
+  font-weight: 600;
+}
+</style>
+<div id="auth-panel" class="password-panel">
+<p><span>🔒 <strong>Answer Manual Locked:</strong> Enter password to view solutions:</span> <input type="password" id="manual-password" placeholder="Enter password..." onkeypress="if(event.key === 'Enter') unlockSolutions()"> <button onclick="unlockSolutions()">Unlock Solutions</button> <span id="password-status" class="password-status"></span></p>
+</div>
+<script>
+// Default Password: "MC3020" (Change the string inside check below to set your custom password)
+function unlockSolutions() {
+  const input = document.getElementById('manual-password').value;
+  const status = document.getElementById('password-status');
+  
+  if (input === "Mc3020_E25") {
+    document.body.classList.add('unlocked');
+    status.style.color = "#2f855a";
+    status.textContent = "🔓 Solutions Unlocked!";
+    document.getElementById('manual-password').value = "";
+  } else {
+    status.style.color = "#c53030";
+    status.textContent = "❌ Incorrect password. Try again.";
+  }
+}
+</script>
 </section>
-<section id="practice" class="level2">
-<h2 class="anchored" data-anchor-id="practice">Practice</h2>
-<p>📋 Practice Problems</p>
-<ol type="1">
-<li><p>A truth serum has the property that 90% of the guilty suspects are properly judged while, of course, 10% of the guilty suspects are improperly found innocent. On the other hand, innocent suspects are misjudged 1% of the time. If the suspect was selected from a group of suspects of which only 5% have ever committed a crime, and the serum indicates that he is guilty, what is the probability that he is innocent?</p></li>
-<li><p>A construction company employs two sales engineers. Engineer 1 does the work of estimating cost for 70% of jobs bid by the company. Engineer 2 does the work for 30% of jobs bid by the company. It is known that the error rate for engineer 1 is such that 0.02 is the probability of an error when he does the work, where as the probability of an error in the work of engineer 2 is 0.04. Suppose a bid arrives and a serious error occurs in estimating cost. Which engineer would you guess did the work? Explain and show all work.</p></li>
-<li><p>A group of 10 people consists of 3 managers and 7 employees. A team of 4 people to be selected randomly. What is the probability that</p>
+<section id="practice-problems" class="level2">
+<h2 class="anchored" data-anchor-id="practice-problems">📋 Practice Problems</h2>
+<section id="problem-1" class="level3">
+<h3 class="anchored" data-anchor-id="problem-1">Problem 1</h3>
+<p>A truth serum has the property that 90% of the guilty suspects are properly judged while, of course, 10% of the guilty suspects are improperly found innocent. On the other hand, innocent suspects are misjudged 1% of the time. If the suspect was selected from a group of suspects of which only 5% have ever committed a crime, and the serum indicates that he is guilty, what is the probability that he is innocent?</p>
+<div class="solution-box" data-markdown="1">
+<p><strong>Solution:</strong></p>
+<p>Let:</p>
+<ul>
+<li><p><span class="math inline">\(G\)</span>: Suspect is guilty, <span class="math inline">\(P(G) = 0.05\)</span></p></li>
+<li><p><span class="math inline">\(I\)</span>: Suspect is innocent, <span class="math inline">\(P(I) = 0.95\)</span></p></li>
+<li><p><span class="math inline">\(+\)</span>: Serum indicates guilty</p></li>
+</ul>
+<p>Given:</p>
+<ul>
+<li><p><span class="math inline">\(P(+ \mid G) = 0.90\)</span></p></li>
+<li><p><span class="math inline">\(P(+ \mid I) = 0.01\)</span></p></li>
+</ul>
+<p>By Bayes’ Theorem:</p>
+<p><span class="math display">\[
+P(I \mid +) = \frac{P(+ \mid I) P(I)}{P(+ \mid I) P(I) + P(+ \mid G) P(G)}
+\]</span></p>
+<p><span class="math display">\[
+P(I \mid +) = \frac{0.01 \times 0.95}{(0.01 \times 0.95) + (0.90 \times 0.05)} = \frac{0.0095}{0.0095 + 0.0450} = \frac{0.0095}{0.0545} \approx 0.1743
+\]</span></p>
+<p><strong>R Verification:</strong></p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>p_G <span class="ot">&lt;-</span> <span class="fl">0.05</span>; p_I <span class="ot">&lt;-</span> <span class="fl">0.95</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>p_pos_G <span class="ot">&lt;-</span> <span class="fl">0.90</span>; p_pos_I <span class="ot">&lt;-</span> <span class="fl">0.01</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>(p_pos_I <span class="sc">*</span> p_I) <span class="sc">/</span> (p_pos_I <span class="sc">*</span> p_I <span class="sc">+</span> p_pos_G <span class="sc">*</span> p_G)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="problem-2" class="level3">
+<h3 class="anchored" data-anchor-id="problem-2">Problem 2</h3>
+<p>A construction company employs two sales engineers. Engineer 1 does the work of estimating cost for 70% of jobs bid by the company. Engineer 2 does the work for 30% of jobs bid by the company. It is known that the error rate for engineer 1 is such that 0.02 is the probability of an error when he does the work, whereas the probability of an error in the work of engineer 2 is 0.04. Suppose a bid arrives and a serious error occurs in estimating cost. Which engineer would you guess did the work? Explain and show all work.</p>
+<div class="solution-box" data-markdown="1">
+<p><strong>Solution:</strong></p>
+<p>Let:</p>
+<ul>
+<li><p><span class="math inline">\(E_1\)</span>: Engineer 1 did the work, <span class="math inline">\(P(E_1) = 0.70\)</span></p></li>
+<li><p><span class="math inline">\(E_2\)</span>: Engineer 2 did the work, <span class="math inline">\(P(E_2) = 0.30\)</span></p></li>
+<li><p><span class="math inline">\(A\)</span>: Serious error occurs</p></li>
+</ul>
+<p>Given:</p>
+<ul>
+<li><p><span class="math inline">\(P(A \mid E_1) = 0.02\)</span></p></li>
+<li><p><span class="math inline">\(P(A \mid E_2) = 0.04\)</span></p></li>
+</ul>
+<p>Total probability of an error:</p>
+<p><span class="math display">\[
+P(A) = P(A \mid E_1)P(E_1) + P(A \mid E_2)P(E_2) = (0.02 \times 0.70) + (0.04 \times 0.30) = 0.014 + 0.012 = 0.026
+\]</span></p>
+<p>Posterior probabilities:</p>
+<p><span class="math display">\[
+P(E_1 \mid A) = \frac{0.014}{0.026} \approx 0.5385
+\]</span></p>
+<p><span class="math display">\[
+P(E_2 \mid A) = \frac{0.012}{0.026} \approx 0.4615
+\]</span></p>
+<p><strong>Conclusion:</strong> Since <span class="math inline">\(P(E_1 \mid A) &gt; P(E_2 \mid A)\)</span> (<span class="math inline">\(0.5385 &gt; 0.4615\)</span>), we would guess <strong>Engineer 1</strong> did the work.</p>
+<p><strong>R Verification:</strong></p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>p_E <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.70</span>, <span class="fl">0.30</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>p_err <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.02</span>, <span class="fl">0.04</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>(p_E <span class="sc">*</span> p_err) <span class="sc">/</span> <span class="fu">sum</span>(p_E <span class="sc">*</span> p_err)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="problem-3" class="level3">
+<h3 class="anchored" data-anchor-id="problem-3">Problem 3</h3>
+<p>A group of 10 people consists of 3 managers and 7 employees. A team of 4 people to be selected randomly. What is the probability that: a) the team includes exactly 1 manager. b) the team has at least 1 manager. c) the team has 3 managers and 1 employee.</p>
+<div class="solution-box" data-markdown="1">
+<p><strong>Solution:</strong></p>
+<p>Let <span class="math inline">\(X\)</span> be the number of managers selected. <span class="math inline">\(X \sim \text{Hypergeometric}(N = 10, K = 3, n = 4)\)</span>.</p>
+<p>Total ways to select 4 people: <span class="math inline">\(\binom{10}{4} = 210\)</span>.</p>
+<p><strong>a) Exactly 1 manager:</strong></p>
+<p><span class="math display">\[
+P(X = 1) = \frac{\binom{3}{1}\binom{7}{3}}{\binom{10}{4}} = \frac{3 \times 35}{210} = \frac{105}{210} = 0.5000
+\]</span></p>
+<p><strong>b) At least 1 manager:</strong></p>
+<p><span class="math display">\[
+P(X \ge 1) = 1 - P(X = 0) = 1 - \frac{\binom{3}{0}\binom{7}{4}}{\binom{10}{4}} = 1 - \frac{1 \times 35}{210} = 1 - \frac{35}{210} = \frac{175}{210} \approx 0.8333
+\]</span></p>
+<p><strong>c) 3 managers and 1 employee:</strong></p>
+<p><span class="math display">\[
+P(X = 3) = \frac{\binom{3}{3}\binom{7}{1}}{\binom{10}{4}} = \frac{1 \times 7}{210} = \frac{7}{210} \approx 0.0333
+\]</span></p>
+<p><strong>R Verification:</strong></p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dhyper</span>(<span class="dv">1</span>, <span class="at">m =</span> <span class="dv">3</span>, <span class="at">n =</span> <span class="dv">7</span>, <span class="at">k =</span> <span class="dv">4</span>)     <span class="co"># a</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">dhyper</span>(<span class="dv">0</span>, <span class="at">m =</span> <span class="dv">3</span>, <span class="at">n =</span> <span class="dv">7</span>, <span class="at">k =</span> <span class="dv">4</span>) <span class="co"># b</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">dhyper</span>(<span class="dv">3</span>, <span class="at">m =</span> <span class="dv">3</span>, <span class="at">n =</span> <span class="dv">7</span>, <span class="at">k =</span> <span class="dv">4</span>)     <span class="co"># c</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="problem-4" class="level3">
+<h3 class="anchored" data-anchor-id="problem-4">Problem 4</h3>
+<p>A game involves drawing cards from three decks. Deck A has 3 blue cards and 2 green cards. Deck B contains 4 blue and 1 green cards. Deck C comprises 5 blue cards. A card is drawn from Deck A and placed in Deck C. A card from Deck B is drawn and placed in Deck C. Finally, a card is drawn from Deck C.</p>
 <ol type="a">
-<li>the team includes exactly 1 manager.</li>
-<li>the team has at least 1 manager.</li>
-<li>the team has 3 managers and 1 employee.</li>
-</ol></li>
-<li><p>A game involves drawing cards from three decks. Deck A has 3 blue cards and 2 green cards. Deck B contains 4 blue and 1 green cards. Deck C comprises 5 blue cards. A card is drawn from Deck A and placed in Deck C. A card from Deck B is drawn and placed in Deck C. Finally, a card is drawn from Deck C.</p>
-<ol type="a">
-<li>Draw a tree diagram to illustrate this game with all probabilities</li>
+<li>Draw a tree diagram to illustrate this game with all probabilities.</li>
 <li>Calculate the probability that exactly two green cards are drawn.</li>
 <li>Given that two green cards are drawn, find the probability that the card from Deck A is blue.</li>
-</ol></li>
-<li><p>In an organization of 300 staff, they are divided among departments like this:</p>
+</ol>
+<div class="solution-box" data-markdown="1">
+<p><strong>Solution:</strong></p>
+<p><strong>a) Tree Diagram Paths (Deck A</strong> <span class="math inline">\(\to\)</span> <strong>Deck B</strong> <span class="math inline">\(\to\)</span> <strong>Deck C):</strong> Deck A has <span class="math inline">\(3B, 2G\)</span> (<span class="math inline">\(P(B_A)=\frac{3}{5}, P(G_A)=\frac{2}{5}\)</span>). Deck B has <span class="math inline">\(4B, 1G\)</span> (<span class="math inline">\(P(B_B)=\frac{4}{5}, P(G_B)=\frac{1}{5}\)</span>). After adding 2 cards, Deck C has 7 cards:</p>
+<ol type="1">
+<li><p><span class="math inline">\(B_A \to B_B\)</span> (Prob: <span class="math inline">\(\frac{3}{5} \times \frac{4}{5} = \frac{12}{25}\)</span>): Deck C has <span class="math inline">\(7B, 0G \implies P(B_C)=1, P(G_C)=0\)</span>.</p></li>
+<li><p><span class="math inline">\(B_A \to G_B\)</span> (Prob: <span class="math inline">\(\frac{3}{5} \times \frac{1}{5} = \frac{3}{25}\)</span>): Deck C has <span class="math inline">\(6B, 1G \implies P(B_C)=\frac{6}{7}, P(G_C)=\frac{1}{7}\)</span>.</p></li>
+<li><p><span class="math inline">\(G_A \to B_B\)</span> (Prob: <span class="math inline">\(\frac{2}{5} \times \frac{4}{5} = \frac{8}{25}\)</span>): Deck C has <span class="math inline">\(6B, 1G \implies P(B_C)=\frac{6}{7}, P(G_C)=\frac{1}{7}\)</span>.</p></li>
+<li><p><span class="math inline">\(G_A \to G_B\)</span> (Prob: <span class="math inline">\(\frac{2}{5} \times \frac{1}{5} = \frac{2}{25}\)</span>): Deck C has <span class="math inline">\(5B, 2G \implies P(B_C)=\frac{5}{7}, P(G_C)=\frac{2}{7}\)</span>.</p></li>
+</ol>
+<p><strong>b) Probability that exactly two green cards are drawn:</strong> The paths yielding 2 green cards are <span class="math inline">\((B_A, G_B, G_C)\)</span>, <span class="math inline">\((G_A, B_B, G_C)\)</span>, and <span class="math inline">\((G_A, G_B, B_C)\)</span>:</p>
+<p><span class="math display">\[
+P(\text{2 Green}) = \left(\frac{3}{5} \times \frac{1}{5} \times \frac{1}{7}\right) + \left(\frac{2}{5} \times \frac{4}{5} \times \frac{1}{7}\right) + \left(\frac{2}{5} \times \frac{1}{5} \times \frac{5}{7}\right)
+\]</span></p>
+<p><span class="math display">\[
+P(\text{2 Green}) = \frac{3}{175} + \frac{8}{175} + \frac{10}{175} = \frac{21}{175} = \frac{3}{25} = 0.1200
+\]</span></p>
+<p><strong>c) Given two green cards are drawn, probability card from Deck A is blue:</strong></p>
+<p><span class="math display">\[
+P(B_A \mid \text{2 Green}) = \frac{P(B_A \cap G_B \cap G_C)}{P(\text{2 Green})} = \frac{3/175}{21/175} = \frac{3}{21} = \frac{1}{7} \approx 0.1429
+\]</span></p>
+<p><strong>R Verification:</strong></p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>p_2G <span class="ot">&lt;-</span> (<span class="dv">3</span><span class="sc">/</span><span class="dv">5</span>)<span class="sc">*</span>(<span class="dv">1</span><span class="sc">/</span><span class="dv">5</span>)<span class="sc">*</span>(<span class="dv">1</span><span class="sc">/</span><span class="dv">7</span>) <span class="sc">+</span> (<span class="dv">2</span><span class="sc">/</span><span class="dv">5</span>)<span class="sc">*</span>(<span class="dv">4</span><span class="sc">/</span><span class="dv">5</span>)<span class="sc">*</span>(<span class="dv">1</span><span class="sc">/</span><span class="dv">7</span>) <span class="sc">+</span> (<span class="dv">2</span><span class="sc">/</span><span class="dv">5</span>)<span class="sc">*</span>(<span class="dv">1</span><span class="sc">/</span><span class="dv">5</span>)<span class="sc">*</span>(<span class="dv">5</span><span class="sc">/</span><span class="dv">7</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>p_BA_given_2G <span class="ot">&lt;-</span> ((<span class="dv">3</span><span class="sc">/</span><span class="dv">5</span>)<span class="sc">*</span>(<span class="dv">1</span><span class="sc">/</span><span class="dv">5</span>)<span class="sc">*</span>(<span class="dv">1</span><span class="sc">/</span><span class="dv">7</span>)) <span class="sc">/</span> p_2G</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">b =</span> p_2G, <span class="at">c =</span> p_BA_given_2G)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="problem-5" class="level3">
+<h3 class="anchored" data-anchor-id="problem-5">Problem 5</h3>
+<p>In an organization of 300 staff, they are divided among departments like this:</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th style="text-align: center;"></th>
-<th style="text-align: center;">Design</th>
-<th style="text-align: center;">Production</th>
-<th style="text-align: center;">Quality Control</th>
+<th></th>
+<th>Design</th>
+<th>Production</th>
+<th>Quality Control</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: center;">Male</td>
-<td style="text-align: center;">60</td>
-<td style="text-align: center;">80</td>
-<td style="text-align: center;">40</td>
+<td><strong>Male</strong></td>
+<td>60</td>
+<td>80</td>
+<td>40</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Female</td>
-<td style="text-align: center;">50</td>
-<td style="text-align: center;">40</td>
-<td style="text-align: center;">30</td>
+<td><strong>Female</strong></td>
+<td>50</td>
+<td>40</td>
+<td>30</td>
 </tr>
 </tbody>
 </table>
 <ol type="a">
-<li><p>What is the probability of selecting a Production employee given that a male was selected?</p></li>
-<li><p>What is the probability of selecting a male given that a Design employee was selected?</p></li>
-<li><p>If we randomly select one employee, let X be the event that the selected employee is a female and Y be the event that the selected employee is from the Quality control. Are events X and Y mutually exclusive?</p></li>
-</ol></li>
-<li><p>It is conjectured that an impurity exists in 30% of all drinking wells in a certain rural community. In order to gain some insight into the true extent of the problem, it is determined that some testing is necessary. It is too expensive to test all of the wells in the area, so 10 are randomly selected for testing.</p>
+<li>What is the probability of selecting a Production employee given that a male was selected?</li>
+<li>What is the probability of selecting a male given that a Design employee was selected?</li>
+<li>If we randomly select one employee, let <span class="math inline">\(X\)</span> be the event that the selected employee is a female and <span class="math inline">\(Y\)</span> be the event that the selected employee is from Quality Control. Are events <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> mutually exclusive?</li>
+</ol>
+<div class="solution-box" data-markdown="1">
+<p><strong>Solution:</strong></p>
+<p>Totals:</p>
+<ul>
+<li><p>Total Males = <span class="math inline">\(60 + 80 + 40 = 180\)</span></p></li>
+<li><p>Total Females = <span class="math inline">\(50 + 40 + 30 = 120\)</span></p></li>
+<li><p>Total Design = <span class="math inline">\(60 + 50 = 110\)</span></p></li>
+</ul>
+<p><strong>a)</strong> <span class="math inline">\(P(\text{Production} \mid \text{Male})\)</span><strong>:</strong></p>
+<p><span class="math display">\[
+P(\text{Production} \mid \text{Male}) = \frac{80}{180} = \frac{4}{9} \approx 0.4444
+\]</span></p>
+<p><strong>b)</strong> <span class="math inline">\(P(\text{Male} \mid \text{Design})\)</span><strong>:</strong></p>
+<p><span class="math display">\[
+P(\text{Male} \mid \text{Design}) = \frac{60}{110} = \frac{6}{11} \approx 0.5455
+\]</span></p>
+<p><strong>c) Are events</strong> <span class="math inline">\(X\)</span> <strong>and</strong> <span class="math inline">\(Y\)</span> <strong>mutually exclusive?</strong> <strong>No.</strong> There are 30 employees who are both female and in Quality Control, so <span class="math inline">\(P(X \cap Y) = \frac{30}{300} = 0.10 \neq 0\)</span>.</p>
+<p><strong>R Verification:</strong></p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="dv">80</span> <span class="sc">/</span> <span class="dv">180</span> <span class="co"># a</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="dv">60</span> <span class="sc">/</span> <span class="dv">110</span> <span class="co"># b</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="problem-6" class="level3">
+<h3 class="anchored" data-anchor-id="problem-6">Problem 6</h3>
+<p>It is conjectured that an impurity exists in 30% of all drinking wells in a certain rural community. In order to gain some insight into the true extent of the problem, it is determined that some testing is necessary. It is too expensive to test all of the wells in the area, so 10 are randomly selected for testing.</p>
 <ol type="a">
 <li>Using the binomial distribution, what is the probability that exactly 3 wells have the impurity, assuming that the conjecture is correct?</li>
 <li>What is the probability that more than 3 wells are impure?</li>
 <li>What is the mean and variance of the distribution of the number of drinking wells?</li>
-</ol></li>
-<li><p>An automatic welding machine is being considered for use in a production process. It will be considered for purchase if it is successful on 99% of its welds. Otherwise, it will not be considered efficient. A test is to be conducted with a prototype that is to perform 100 welds. The machine will be accepted for manufacture if it misses no more than 3 welds.</p>
+</ol>
+<div class="solution-box" data-markdown="1">
+<p><strong>Solution:</strong></p>
+<p>Let <span class="math inline">\(X\)</span> be the number of impure wells out of <span class="math inline">\(n = 10\)</span>, with <span class="math inline">\(p = 0.30\)</span>. Then <span class="math inline">\(X \sim \text{Binomial}(10, 0.30)\)</span>.</p>
+<p><strong>a) Exactly 3 wells:</strong></p>
+<p><span class="math display">\[
+P(X = 3) = \binom{10}{3} (0.30)^3 (0.70)^7 = 120 \times 0.027 \times 0.0823543 \approx 0.2668
+\]</span></p>
+<p><strong>b) More than 3 wells:</strong></p>
+<p><span class="math display">\[
+P(X &gt; 3) = 1 - P(X \le 3) = 1 - \sum_{x=0}^{3} \binom{10}{x} (0.30)^x (0.70)^{10-x} = 1 - 0.6496 = 0.3504
+\]</span></p>
+<p><strong>c) Mean and variance:</strong></p>
+<p><span class="math display">\[
+\mu = np = 10 \times 0.30 = 3.0
+\]</span></p>
+<p><span class="math display">\[
+\sigma^2 = np(1 - p) = 10 \times 0.30 \times 0.70 = 2.1
+\]</span></p>
+<p><strong>R Verification:</strong></p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dbinom</span>(<span class="dv">3</span>, <span class="at">size =</span> <span class="dv">10</span>, <span class="at">prob =</span> <span class="fl">0.30</span>)            <span class="co"># a</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pbinom</span>(<span class="dv">3</span>, <span class="at">size =</span> <span class="dv">10</span>, <span class="at">prob =</span> <span class="fl">0.30</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>) <span class="co"># b</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">mean =</span> <span class="dv">10</span> <span class="sc">*</span> <span class="fl">0.30</span>, <span class="at">var =</span> <span class="dv">10</span> <span class="sc">*</span> <span class="fl">0.30</span> <span class="sc">*</span> <span class="fl">0.70</span>) <span class="co"># c</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="problem-7" class="level3">
+<h3 class="anchored" data-anchor-id="problem-7">Problem 7</h3>
+<p>An automatic welding machine is being considered for use in a production process. It will be considered for purchase if it is successful on 99% of its welds. Otherwise, it will not be considered efficient. A test is to be conducted with a prototype that is to perform 100 welds. The machine will be accepted for manufacture if it misses no more than 3 welds.</p>
 <ol type="a">
 <li>What is the probability that a good machine will be rejected?</li>
 <li>What is the probability that an inefficient machine with 95% welding success will be accepted?</li>
-</ol></li>
-<li><p>An automobile manufacturer is concerned about a fault in the braking mechanism of a particular model. The fault can, on rare occasions, cause a catastrophe at high speed. The distribution of the number of cars per year that will experience the catastrophe is a Poisson random variable with λ = 5.</p>
+</ol>
+<div class="solution-box" data-markdown="1">
+<p><strong>Solution:</strong></p>
+<p>Let <span class="math inline">\(X\)</span> be the number of missed (unsuccessful) welds out of <span class="math inline">\(n = 100\)</span>. The machine is accepted if <span class="math inline">\(X \le 3\)</span>, and rejected if <span class="math inline">\(X &gt; 3\)</span>.</p>
+<p><strong>a) Probability a good machine (</strong><span class="math inline">\(p_{\text{miss}} = 0.01\)</span><strong>) is rejected:</strong> Here <span class="math inline">\(X \sim \text{Binomial}(100, 0.01)\)</span>:</p>
+<p><span class="math display">\[
+P(X &gt; 3) = 1 - P(X \le 3) = 1 - \sum_{x=0}^{3} \binom{100}{x}(0.01)^x(0.99)^{100-x} = 1 - 0.9816 = 0.0184
+\]</span></p>
+<p><strong>b) Probability an inefficient machine (</strong><span class="math inline">\(p_{\text{miss}} = 0.05\)</span><strong>) is accepted:</strong> Here <span class="math inline">\(X \sim \text{Binomial}(100, 0.05)\)</span>:</p>
+<p><span class="math display">\[
+P(X \le 3) = \sum_{x=0}^{3} \binom{100}{x}(0.05)^x(0.95)^{100-x} \approx 0.2578
+\]</span></p>
+<p><strong>R Verification:</strong></p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">pbinom</span>(<span class="dv">3</span>, <span class="at">size =</span> <span class="dv">100</span>, <span class="at">prob =</span> <span class="fl">0.01</span>) <span class="co"># a</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pbinom</span>(<span class="dv">3</span>, <span class="at">size =</span> <span class="dv">100</span>, <span class="at">prob =</span> <span class="fl">0.05</span>)     <span class="co"># b</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="problem-8" class="level3">
+<h3 class="anchored" data-anchor-id="problem-8">Problem 8</h3>
+<p>An automobile manufacturer is concerned about a fault in the braking mechanism of a particular model. The fault can, on rare occasions, cause a catastrophe at high speed. The distribution of the number of cars per year that will experience the catastrophe is a Poisson random variable with <span class="math inline">\(\lambda = 5\)</span>.</p>
 <ol type="a">
 <li>What is the probability that at most 3 cars per year will experience a catastrophe?</li>
 <li>What is the probability that more than 1 car per year will experience a catastrophe?</li>
-</ol></li>
-<li><p>Changes in airport procedures require considerable planning. Arrival rates of aircraft are important factors that must be taken into account. Suppose small aircraft arrive at a certain airport, according to a Poisson process, at the rate of 6 per hour. Thus, the Poisson parameter for arrivals over a period of hours is µ = 6t.</p>
+</ol>
+<div class="solution-box" data-markdown="1">
+<p><strong>Solution:</strong></p>
+<p>Let <span class="math inline">\(X \sim \text{Poisson}(\lambda = 5)\)</span>.</p>
+<p><strong>a) At most 3 cars:</strong></p>
+<p><span class="math display">\[
+P(X \le 3) = \sum_{x=0}^{3} \frac{e^{-5} 5^x}{x!} = e^{-5}\left(1 + 5 + \frac{25}{2} + \frac{125}{6}\right) = e^{-5}(39.3333) \approx 0.2650
+\]</span></p>
+<p><strong>b) More than 1 car:</strong></p>
+<p><span class="math display">\[
+P(X &gt; 1) = 1 - P(X \le 1) = 1 - e^{-5}(1 + 5) = 1 - 6e^{-5} \approx 1 - 0.0404 = 0.9596
+\]</span></p>
+<p><strong>R Verification:</strong></p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ppois</span>(<span class="dv">3</span>, <span class="at">lambda =</span> <span class="dv">5</span>)     <span class="co"># a</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">ppois</span>(<span class="dv">1</span>, <span class="at">lambda =</span> <span class="dv">5</span>) <span class="co"># b</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="problem-9" class="level3">
+<h3 class="anchored" data-anchor-id="problem-9">Problem 9</h3>
+<p>Changes in airport procedures require considerable planning. Arrival rates of aircraft are important factors that must be taken into account. Suppose small aircraft arrive at a certain airport, according to a Poisson process, at the rate of 6 per hour. Thus, the Poisson parameter for arrivals over a period of hours is <span class="math inline">\(\mu = 6t\)</span>.</p>
 <ol type="a">
 <li>What is the probability that exactly 4 small aircraft arrive during a 1-hour period?</li>
 <li>What is the probability that at least 4 arrive during a 2-hour period?</li>
 <li>If we define a working day as 12 hours, what is the probability that at least 75 small aircraft arrive during a working day?</li>
-</ol></li>
-<li><p>A service engineer is can be called out for maintenance on the photocopiers in the offices of four large companies, A, B, C and D. On any given week there is a probability of 0.1 that he will be called to each of these companies. The event of being called to one company is independent of whether or not he is called to any of the others.</p>
-<ol type="a">
-<li><p>Find the probability that, on a particular day,</p>
-<p>i. He is called to all four companies,</p>
-<p>ii. He is called to at least three companies,</p>
-<p>iii. He is called to all four given that he is called to at least one,</p>
-<p>iv. He is called to all four given that he is called to Company A.</p></li>
-<li><p>Find the expected value and variance of the number of these companies which call the engineer on a given day.</p></li>
-</ol></li>
 </ol>
-<pre><code>&lt;!-- ## Perform --&gt;</code></pre>
-<!-- ⌨️ [Lab 0 - Meet + greet](/labs/lab-0.html) -->
-<p><br><br></p>
-<div style="font-size: 0.875em;">
-<p>Back to <a href=".." title="Course schedule">course schedule</a> ⏎</p>
+<div class="solution-box" data-markdown="1">
+<p><strong>Solution:</strong></p>
+<p><strong>a) Exactly 4 aircraft in 1 hour (</strong><span class="math inline">\(\mu = 6 \times 1 = 6\)</span><strong>):</strong></p>
+<p><span class="math display">\[
+P(X = 4) = \frac{e^{-6} 6^4}{4!} = \frac{1296 e^{-6}}{24} = 54 e^{-6} \approx 0.1339
+\]</span></p>
+<p><strong>b) At least 4 aircraft in 2 hours (</strong><span class="math inline">\(\mu = 6 \times 2 = 12\)</span><strong>):</strong></p>
+<p><span class="math display">\[
+P(X \ge 4) = 1 - P(X \le 3) = 1 - e^{-12}\left(1 + 12 + \frac{144}{2} + \frac{1728}{6}\right) = 1 - 373e^{-12} \approx 0.9977
+\]</span></p>
+<p><strong>c) At least 75 aircraft in 12 hours (</strong><span class="math inline">\(\mu = 6 \times 12 = 72\)</span><strong>):</strong></p>
+<p><span class="math display">\[
+P(X \ge 75) = 1 - P(X \le 74) \approx 1 - 0.6250 = 0.3750
+\]</span></p>
+<p><strong>R Verification:</strong></p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dpois</span>(<span class="dv">4</span>, <span class="at">lambda =</span> <span class="dv">6</span>)      <span class="co"># a</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">ppois</span>(<span class="dv">3</span>, <span class="at">lambda =</span> <span class="dv">12</span>) <span class="co"># b</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">ppois</span>(<span class="dv">74</span>, <span class="at">lambda =</span> <span class="dv">72</span>)<span class="co"># c</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
+</section>
+<section id="problem-10" class="level3">
+<h3 class="anchored" data-anchor-id="problem-10">Problem 10</h3>
+<p>A service engineer can be called out for maintenance on the photocopiers in the offices of four large companies, A, B, C and D. On any given week there is a probability of 0.1 that he will be called to each of these companies. The event of being called to one company is independent of whether or not he is called to any of the others.</p>
+<ol type="a">
+<li>Find the probability that, on a particular day:</li>
+</ol>
+<ol type="i">
+<li>He is called to all four companies,</li>
+<li>He is called to at least three companies,</li>
+<li>He is called to all four given that he is called to at least one,</li>
+<li>He is called to all four given that he is called to Company A.</li>
+</ol>
+<ol start="2" type="a">
+<li>Find the expected value and variance of the number of these companies which call the engineer on a given day.</li>
+</ol>
+<div class="solution-box" data-markdown="1">
+<p><strong>Solution:</strong></p>
+<p>Let <span class="math inline">\(X\)</span> be the number of companies calling the engineer. Since calls are independent with <span class="math inline">\(p = 0.1\)</span> across <span class="math inline">\(n = 4\)</span> companies, <span class="math inline">\(X \sim \text{Binomial}(4, 0.1)\)</span>.</p>
+<p><strong>(a)</strong></p>
+<ul>
+<li><p><strong>i. Called to all four companies:</strong></p>
+<p><span class="math display">\[
+P(X = 4) = (0.1)^4 = 0.0001
+\]</span></p></li>
+<li><p><strong>ii. Called to at least three companies:</strong></p>
+<p><span class="math display">\[
+P(X \ge 3) = P(X = 3) + P(X = 4) = \binom{4}{3}(0.1)^3(0.9)^1 + (0.1)^4 = 0.0036 + 0.0001 = 0.0037
+\]</span></p></li>
+<li><p><strong>iii. Called to all four given called to at least one:</strong></p>
+<p><span class="math display">\[
+P(X \ge 1) = 1 - P(X = 0) = 1 - (0.9)^4 = 1 - 0.6561 = 0.3439
+\]</span></p>
+<p><span class="math display">\[
+P(X = 4 \mid X \ge 1) = \frac{P(X = 4)}{P(X \ge 1)} = \frac{0.0001}{0.3439} \approx 0.000291
+\]</span></p></li>
+<li><p><strong>iv. Called to all four given called to Company A:</strong> By independence, he still needs to be called to B, C, and D:</p>
+<p><span class="math display">\[
+P(A \cap B \cap C \cap D \mid A) = P(B \cap C \cap D) = (0.1)^3 = 0.001
+\]</span></p></li>
+</ul>
+<p><strong>(b) Expected value and variance:</strong></p>
+<p><span class="math display">\[
+E(X) = np = 4 \times 0.1 = 0.4
+\]</span></p>
+<p><span class="math display">\[
+\text{Var}(X) = np(1 - p) = 4 \times 0.1 \times 0.9 = 0.36
+\]</span></p>
+<p><strong>R Verification:</strong></p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dbinom</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="fl">0.1</span>)                      <span class="co"># (a) i</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">dbinom</span>(<span class="dv">3</span><span class="sc">:</span><span class="dv">4</span>, <span class="dv">4</span>, <span class="fl">0.1</span>))               <span class="co"># (a) ii</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">dbinom</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="fl">0.1</span>) <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fu">dbinom</span>(<span class="dv">0</span>, <span class="dv">4</span>, <span class="fl">0.1</span>)) <span class="co"># (a) iii</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fl">0.1</span><span class="sc">^</span><span class="dv">3</span>                                  <span class="co"># (a) iv</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">mean =</span> <span class="dv">4</span> <span class="sc">*</span> <span class="fl">0.1</span>, <span class="at">var =</span> <span class="dv">4</span> <span class="sc">*</span> <span class="fl">0.1</span> <span class="sc">*</span> <span class="fl">0.9</span>) <span class="co"># (b)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+</section>
+<section id="additional-problems" class="level2">
+<h2 class="anchored" data-anchor-id="additional-problems">📋 Additional Problems</h2>
+<section id="week-02-exercises" class="level3">
+<h3 class="anchored" data-anchor-id="week-02-exercises">Week 02 Exercises</h3>
+<section id="exercise-1" class="level4">
+<h4 class="anchored" data-anchor-id="exercise-1">Exercise 1</h4>
+<p>A civil engineering laboratory receives a batch of 20 concrete test cubes. Among them, 6 cubes do not meet the required strength specification, while the remaining 14 meet the specification. A quality control engineer randomly selects 5 cubes for testing without replacement. Find the probability that the sample contains: a) Exactly 2 cubes that do not meet the required strength specification. b) No cubes that fail to meet the specification. c) At least 1 cube that fails to meet the specification.</p>
+<div class="solution-box" data-markdown="1">
+<p><strong>Solution:</strong></p>
+<p>Let <span class="math inline">\(X\)</span> be the number of non-conforming cubes selected. <span class="math inline">\(X \sim \text{Hypergeometric}(N = 20, K = 6, n = 5)\)</span>.</p>
+<p><strong>a) Exactly 2 non-conforming cubes:</strong></p>
+<p><span class="math display">\[
+P(X = 2) = \frac{\binom{6}{2}\binom{14}{3}}{\binom{20}{5}} = \frac{15 \times 364}{15504} = \frac{5460}{15504} \approx 0.3522
+\]</span></p>
+<p><strong>b) No non-conforming cubes:</strong></p>
+<p><span class="math display">\[
+P(X = 0) = \frac{\binom{6}{0}\binom{14}{5}}{\binom{20}{5}} = \frac{1 \times 2002}{15504} \approx 0.1291
+\]</span></p>
+<p><strong>c) At least 1 non-conforming cube:</strong></p>
+<p><span class="math display">\[
+P(X \ge 1) = 1 - P(X = 0) = 1 - 0.1291 = 0.8709
+\]</span></p>
+<p><strong>R Verification:</strong></p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dhyper</span>(<span class="dv">2</span>, <span class="dv">6</span>, <span class="dv">14</span>, <span class="dv">5</span>)     <span class="co"># a</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dhyper</span>(<span class="dv">0</span>, <span class="dv">6</span>, <span class="dv">14</span>, <span class="dv">5</span>)     <span class="co"># b</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">dhyper</span>(<span class="dv">0</span>, <span class="dv">6</span>, <span class="dv">14</span>, <span class="dv">5</span>) <span class="co"># c</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="exercise-2" class="level4">
+<h4 class="anchored" data-anchor-id="exercise-2">Exercise 2</h4>
+<p>An electronic circuit assembly contains 25 resistors, including 5 resistors outside the required tolerance range. An engineer randomly selects 6 resistors without replacement. Find the probability that: a) Exactly 2 resistors are outside the tolerance range. b) All selected resistors are within the tolerance range. c) At least 1 resistor is outside the tolerance range.</p>
+<div class="solution-box" data-markdown="1">
+<p><strong>Solution:</strong></p>
+<p>Let <span class="math inline">\(X \sim \text{Hypergeometric}(N = 25, K = 5, n = 6)\)</span> be the number of resistors outside tolerance.</p>
+<p><strong>a) Exactly 2 resistors outside tolerance:</strong></p>
+<p><span class="math display">\[
+P(X = 2) = \frac{\binom{5}{2}\binom{20}{4}}{\binom{25}{6}} = \frac{10 \times 4845}{177100} \approx 0.2736
+\]</span></p>
+<p><strong>b) All selected resistors within tolerance (</strong><span class="math inline">\(X = 0\)</span><strong>):</strong></p>
+<p><span class="math display">\[
+P(X = 0) = \frac{\binom{5}{0}\binom{20}{6}}{\binom{25}{6}} = \frac{1 \times 38760}{177100} \approx 0.2189
+\]</span></p>
+<p><strong>c) At least 1 resistor outside tolerance:</strong></p>
+<p><span class="math display">\[
+P(X \ge 1) = 1 - P(X = 0) = 1 - 0.2189 = 0.7811
+\]</span></p>
+<p><strong>R Verification:</strong></p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dhyper</span>(<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">20</span>, <span class="dv">6</span>)     <span class="co"># a</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dhyper</span>(<span class="dv">0</span>, <span class="dv">5</span>, <span class="dv">20</span>, <span class="dv">6</span>)     <span class="co"># b</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">dhyper</span>(<span class="dv">0</span>, <span class="dv">5</span>, <span class="dv">20</span>, <span class="dv">6</span>) <span class="co"># c</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="exercise-3" class="level4">
+<h4 class="anchored" data-anchor-id="exercise-3">Exercise 3</h4>
+<p>An automated welding machine successfully completes a weld with probability 0.96. Each welding operation is independent. If the machine performs 15 welding operations, find the probability that: a) All 15 welding operations are successful. b) Exactly 13 welding operations are successful. c) At most 2 welding operations are unsuccessful. d) Calculate the expected number and standard deviation of successful welding operations.</p>
+<div class="solution-box" data-markdown="1">
+<p><strong>Solution:</strong></p>
+<p>Let <span class="math inline">\(X \sim \text{Binomial}(n = 15, p = 0.96)\)</span> be the number of successful welds.</p>
+<p><strong>a) All 15 successful:</strong></p>
+<p><span class="math display">\[
+P(X = 15) = (0.96)^{15} \approx 0.5421
+\]</span></p>
+<p><strong>b) Exactly 13 successful:</strong></p>
+<p><span class="math display">\[
+P(X = 13) = \binom{15}{13}(0.96)^{13}(0.04)^2 = 105 \times 0.5881 \times 0.0016 \approx 0.0988
+\]</span></p>
+<p><strong>c) At most 2 unsuccessful (i.e.,</strong> <span class="math inline">\(X \ge 13\)</span><strong>):</strong></p>
+<p><span class="math display">\[
+P(X \ge 13) = P(X=13) + P(X=14) + P(X=15) = 0.0988 + 0.3388 + 0.5421 = 0.9797
+\]</span></p>
+<p><strong>d) Expected number and standard deviation:</strong></p>
+<p><span class="math display">\[
+\mu = np = 15 \times 0.96 = 14.4
+\]</span></p>
+<p><span class="math display">\[
+\sigma = \sqrt{np(1-p)} = \sqrt{15 \times 0.96 \times 0.04} = \sqrt{0.576} \approx 0.7589
+\]</span></p>
+<p><strong>R Verification:</strong></p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dbinom</span>(<span class="dv">15</span>, <span class="dv">15</span>, <span class="fl">0.96</span>)                <span class="co"># a</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dbinom</span>(<span class="dv">13</span>, <span class="dv">15</span>, <span class="fl">0.96</span>)                <span class="co"># b</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">dbinom</span>(<span class="dv">13</span><span class="sc">:</span><span class="dv">15</span>, <span class="dv">15</span>, <span class="fl">0.96</span>))        <span class="co"># c</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">mean =</span> <span class="dv">15</span><span class="sc">*</span><span class="fl">0.96</span>, <span class="at">sd =</span> <span class="fu">sqrt</span>(<span class="dv">15</span><span class="sc">*</span><span class="fl">0.96</span><span class="sc">*</span><span class="fl">0.04</span>)) <span class="co"># d</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="exercise-4" class="level4">
+<h4 class="anchored" data-anchor-id="exercise-4">Exercise 4</h4>
+<p>A construction company uses a particular type of concrete block. The probability that a randomly selected block fails the required strength test is 0.08. Tests on different blocks are independent. If 12 blocks are randomly selected, find the probability that: a) Exactly 2 blocks fail the test. b) No blocks fail the test. c) More than 2 blocks fail the test. d) Calculate the expected number and variance of the blocks that fail the test.</p>
+<div class="solution-box" data-markdown="1">
+<p><strong>Solution:</strong></p>
+<p>Let <span class="math inline">\(X \sim \text{Binomial}(n = 12, p = 0.08)\)</span> be the number of blocks failing the test.</p>
+<p><strong>a) Exactly 2 fail:</strong></p>
+<p><span class="math display">\[
+P(X = 2) = \binom{12}{2}(0.08)^2(0.92)^{10} = 66 \times 0.0064 \times 0.4344 \approx 0.1835
+\]</span></p>
+<p><strong>b) No blocks fail:</strong></p>
+<p><span class="math display">\[
+P(X = 0) = (0.92)^{12} \approx 0.3677
+\]</span></p>
+<p><strong>c) More than 2 fail:</strong></p>
+<p><span class="math display">\[
+P(X &gt; 2) = 1 - P(X \le 2) = 1 - (0.3677 + 0.3837 + 0.1835) = 1 - 0.9349 = 0.0651
+\]</span></p>
+<p><strong>d) Expected number and variance:</strong></p>
+<p><span class="math display">\[
+\mu = 12 \times 0.08 = 0.96, \quad \sigma^2 = 12 \times 0.08 \times 0.92 = 0.8832
+\]</span></p>
+<p><strong>R Verification:</strong></p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dbinom</span>(<span class="dv">2</span>, <span class="dv">12</span>, <span class="fl">0.08</span>)            <span class="co"># a</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dbinom</span>(<span class="dv">0</span>, <span class="dv">12</span>, <span class="fl">0.08</span>)            <span class="co"># b</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">pbinom</span>(<span class="dv">2</span>, <span class="dv">12</span>, <span class="fl">0.08</span>)        <span class="co"># c</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">mean =</span> <span class="dv">12</span><span class="sc">*</span><span class="fl">0.08</span>, <span class="at">var =</span> <span class="dv">12</span><span class="sc">*</span><span class="fl">0.08</span><span class="sc">*</span><span class="fl">0.92</span>) <span class="co"># d</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="exercise-5" class="level4">
+<h4 class="anchored" data-anchor-id="exercise-5">Exercise 5</h4>
+<p>A particular road section experiences an average of 3 potholes requiring repair per week. Assume that pothole occurrences follow a Poisson distribution. Find the probability of: a) Exactly 2 potholes occurring in a given week. b) No potholes occurring in a given week. c) At least 3 potholes occurring during a two-week period. d) Calculate the expected number and standard deviation of potholes over four weeks.</p>
+<div class="solution-box" data-markdown="1">
+<p><strong>Solution:</strong></p>
+<p><strong>a) Exactly 2 in a week (</strong><span class="math inline">\(\lambda = 3\)</span><strong>):</strong></p>
+<p><span class="math display">\[
+P(X = 2) = \frac{e^{-3} 3^2}{2!} = 4.5 e^{-3} \approx 0.2240
+\]</span></p>
+<p><strong>b) No potholes in a week (</strong><span class="math inline">\(\lambda = 3\)</span><strong>):</strong></p>
+<p><span class="math display">\[
+P(X = 0) = e^{-3} \approx 0.0498
+\]</span></p>
+<p><strong>c) At least 3 in two weeks (</strong><span class="math inline">\(\lambda = 3 \times 2 = 6\)</span><strong>):</strong></p>
+<p><span class="math display">\[
+P(Y \ge 3) = 1 - P(Y \le 2) = 1 - e^{-6}(1 + 6 + 18) = 1 - 25e^{-6} \approx 0.9380
+\]</span></p>
+<p><strong>d) Expected number and standard deviation over four weeks (</strong><span class="math inline">\(\lambda = 3 \times 4 = 12\)</span><strong>):</strong></p>
+<p><span class="math display">\[
+\mu = 12, \quad \sigma = \sqrt{12} \approx 3.4641
+\]</span></p>
+<p><strong>R Verification:</strong></p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dpois</span>(<span class="dv">2</span>, <span class="dv">3</span>)            <span class="co"># a</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dpois</span>(<span class="dv">0</span>, <span class="dv">3</span>)            <span class="co"># b</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">ppois</span>(<span class="dv">2</span>, <span class="dv">6</span>)        <span class="co"># c</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">mean =</span> <span class="dv">12</span>, <span class="at">sd =</span> <span class="fu">sqrt</span>(<span class="dv">12</span>)) <span class="co"># d</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="exercise-6" class="level4">
+<h4 class="anchored" data-anchor-id="exercise-6">Exercise 6</h4>
+<p>An electrical power distribution system experiences an average of 4 minor power interruptions per month. Assume that the number of interruptions follows a Poisson distribution. Find the probability of: a) Exactly 3 interruptions in a month. b) At most 2 interruptions in a month. c) More than 5 interruptions during a two-month period. d) Calculate the expected number and standard deviation of interruptions over six months.</p>
+<div class="solution-box" data-markdown="1">
+<p><strong>Solution:</strong></p>
+<p><strong>a) Exactly 3 in a month (</strong><span class="math inline">\(\lambda = 4\)</span><strong>):</strong></p>
+<p><span class="math display">\[
+P(X = 3) = \frac{e^{-4} 4^3}{3!} = \frac{64}{6} e^{-4} \approx 0.1954
+\]</span></p>
+<p><strong>b) At most 2 in a month (</strong><span class="math inline">\(\lambda = 4\)</span><strong>):</strong></p>
+<p><span class="math display">\[
+P(X \le 2) = e^{-4}(1 + 4 + 8) = 13e^{-4} \approx 0.2381
+\]</span></p>
+<p><strong>c) More than 5 in two months (</strong><span class="math inline">\(\lambda = 4 \times 2 = 8\)</span><strong>):</strong></p>
+<p><span class="math display">\[
+P(Y &gt; 5) = 1 - P(Y \le 5) \approx 1 - 0.1912 = 0.8088
+\]</span></p>
+<p><strong>d) Expected number and standard deviation over six months (</strong><span class="math inline">\(\lambda = 4 \times 6 = 24\)</span><strong>):</strong></p>
+<p><span class="math display">\[
+\mu = 24, \quad \sigma = \sqrt{24} \approx 4.8990
+\]</span></p>
+<p><strong>R Verification:</strong></p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dpois</span>(<span class="dv">3</span>, <span class="dv">4</span>)            <span class="co"># a</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ppois</span>(<span class="dv">2</span>, <span class="dv">4</span>)            <span class="co"># b</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">ppois</span>(<span class="dv">5</span>, <span class="dv">8</span>)        <span class="co"># c</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">mean =</span> <span class="dv">24</span>, <span class="at">sd =</span> <span class="fu">sqrt</span>(<span class="dv">24</span>)) <span class="co"># d</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="exercise-7" class="level4">
+<h4 class="anchored" data-anchor-id="exercise-7">Exercise 7</h4>
+<p>A workshop records the number of maintenance requests received by a particular machine during a working day. The probability distribution is given below, where <span class="math inline">\(X\)</span> is the number of maintenance requests received during a working day:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><span class="math inline">\(X\)</span></th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(P(X=x)\)</span></td>
+<td>0.15</td>
+<td>0.25</td>
+<td>0.35</td>
+<td>0.20</td>
+<td>0.05</td>
+</tr>
+</tbody>
+</table>
+<ol type="a">
+<li>Verify that the distribution is valid.</li>
+<li>Calculate the expected number of maintenance requests.</li>
+<li>Calculate <span class="math inline">\(E(X^{2})\)</span>.</li>
+<li>Determine the variance and standard deviation.</li>
+<li>Find the probability that the machine receives more than 2 requests.</li>
+</ol>
+<div class="solution-box" data-markdown="1">
+<p><strong>Solution:</strong></p>
+<p><strong>a) Validity:</strong> All probabilities satisfy <span class="math inline">\(0 \le P(X=x) \le 1\)</span>, and <span class="math inline">\(\sum P(X=x) = 0.15 + 0.25 + 0.35 + 0.20 + 0.05 = 1.00\)</span>. Thus, valid.</p>
+<p><strong>b) Expected value</strong> <span class="math inline">\(E(X)\)</span><strong>:</strong></p>
+<p><span class="math display">\[
+E(X) = 0(0.15) + 1(0.25) + 2(0.35) + 3(0.20) + 4(0.05) = 1.75
+\]</span></p>
+<p><strong>c)</strong> <span class="math inline">\(E(X^2)\)</span><strong>:</strong></p>
+<p><span class="math display">\[
+E(X^2) = 0^2(0.15) + 1^2(0.25) + 2^2(0.35) + 3^2(0.20) + 4^2(0.05) = 0.25 + 1.40 + 1.80 + 0.80 = 4.25
+\]</span></p>
+<p><strong>d) Variance and standard deviation:</strong></p>
+<p><span class="math display">\[
+\text{Var}(X) = E(X^2) - [E(X)]^2 = 4.25 - (1.75)^2 = 4.25 - 3.0625 = 1.1875
+\]</span></p>
+<p><span class="math display">\[
+\sigma = \sqrt{1.1875} \approx 1.0897
+\]</span></p>
+<p><strong>e) More than 2 requests:</strong></p>
+<p><span class="math display">\[
+P(X &gt; 2) = P(X=3) + P(X=4) = 0.20 + 0.05 = 0.25
+\]</span></p>
+<p><strong>R Verification:</strong></p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">4</span>; p <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.15</span>, <span class="fl">0.25</span>, <span class="fl">0.35</span>, <span class="fl">0.20</span>, <span class="fl">0.05</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>ex <span class="ot">&lt;-</span> <span class="fu">sum</span>(x <span class="sc">*</span> p); ex2 <span class="ot">&lt;-</span> <span class="fu">sum</span>(x<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> p)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>var_x <span class="ot">&lt;-</span> ex2 <span class="sc">-</span> ex<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">EX =</span> ex, <span class="at">EX2 =</span> ex2, <span class="at">Var =</span> var_x, <span class="at">SD =</span> <span class="fu">sqrt</span>(var_x), <span class="at">P_gt_2 =</span> <span class="fu">sum</span>(p[x <span class="sc">&gt;</span> <span class="dv">2</span>]))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="exercise-8" class="level4">
+<h4 class="anchored" data-anchor-id="exercise-8">Exercise 8</h4>
+<p>A computer engineering laboratory monitors the number of software errors detected during a system-testing session. The probability distribution is given below, where <span class="math inline">\(X\)</span> is the number of software errors detected during a testing session:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><span class="math inline">\(X\)</span></th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(P(X=x)\)</span></td>
+<td>0.10</td>
+<td>0.20</td>
+<td>0.30</td>
+<td>0.25</td>
+<td><span class="math inline">\(c\)</span></td>
+</tr>
+</tbody>
+</table>
+<ol type="a">
+<li>Determine the value of <span class="math inline">\(c\)</span>.</li>
+<li>Calculate the mean (expected value).</li>
+<li>Calculate the variance.</li>
+<li>Determine the standard deviation.</li>
+<li>Find the probability that at least 3 errors are detected.</li>
+</ol>
+<div class="solution-box" data-markdown="1">
+<p><strong>Solution:</strong></p>
+<p><strong>a) Value of</strong> <span class="math inline">\(c\)</span><strong>:</strong></p>
+<p><span class="math display">\[
+0.10 + 0.20 + 0.30 + 0.25 + c = 1 \implies c = 1 - 0.85 = 0.15
+\]</span></p>
+<p><strong>b) Mean</strong> <span class="math inline">\(E(X)\)</span><strong>:</strong></p>
+<p><span class="math display">\[
+E(X) = 0(0.10) + 1(0.20) + 2(0.30) + 3(0.25) + 4(0.15) = 2.15
+\]</span></p>
+<p><strong>c) Variance:</strong></p>
+<p><span class="math display">\[
+E(X^2) = 0(0.10) + 1(0.20) + 4(0.30) + 9(0.25) + 16(0.15) = 6.05
+\]</span></p>
+<p><span class="math display">\[
+\text{Var}(X) = 6.05 - (2.15)^2 = 6.05 - 4.6225 = 1.4275
+\]</span></p>
+<p><strong>d) Standard deviation:</strong></p>
+<p><span class="math display">\[
+\sigma = \sqrt{1.4275} \approx 1.1948
+\]</span></p>
+<p><strong>e) At least 3 errors:</strong></p>
+<p><span class="math display">\[
+P(X \ge 3) = P(X=3) + P(X=4) = 0.25 + 0.15 = 0.40
+\]</span></p>
+<p><strong>R Verification:</strong></p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">4</span>; p <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.10</span>, <span class="fl">0.20</span>, <span class="fl">0.30</span>, <span class="fl">0.25</span>, <span class="fl">0.15</span>)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>ex <span class="ot">&lt;-</span> <span class="fu">sum</span>(x <span class="sc">*</span> p); var_x <span class="ot">&lt;-</span> <span class="fu">sum</span>(x<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> p) <span class="sc">-</span> ex<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">mean =</span> ex, <span class="at">var =</span> var_x, <span class="at">sd =</span> <span class="fu">sqrt</span>(var_x), <span class="at">P_ge_3 =</span> <span class="fu">sum</span>(p[x <span class="sc">&gt;=</span> <span class="dv">3</span>]))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+</section>
+<section id="past-papers-questions" class="level3">
+<h3 class="anchored" data-anchor-id="past-papers-questions">Past Papers Questions</h3>
+<section id="past-paper-1" class="level4">
+<h4 class="anchored" data-anchor-id="past-paper-1">Past Paper 1</h4>
+<p>Consider a water engineering project involving the placement of concrete blocks for riverbank erosion protection. The number of concrete blocks displaced by flood flow at a certain hydraulic structure follows the probability distribution below:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><span class="math inline">\(X\)</span></th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(P(X=x)\)</span></td>
+<td>0.02</td>
+<td><span class="math inline">\(k\)</span></td>
+<td>0.25</td>
+<td>0.10</td>
+<td>0.10</td>
+<td>0.05</td>
+</tr>
+</tbody>
+</table>
+<ol type="a">
+<li>Determine the value of <span class="math inline">\(k\)</span>.</li>
+<li>Estimate the expected number of concrete blocks displaced.</li>
+<li>What is the probability that fewer than three concrete blocks are displaced?</li>
+<li>What is the probability that at least four concrete blocks are displaced?</li>
+</ol>
+<div class="solution-box" data-markdown="1">
+<p><strong>Solution:</strong></p>
+<p><strong>a) Value of</strong> <span class="math inline">\(k\)</span><strong>:</strong></p>
+<p><span class="math display">\[
+0.02 + k + 0.25 + 0.10 + 0.10 + 0.05 = 1 \implies k = 1 - 0.52 = 0.48
+\]</span></p>
+<p><strong>b) Expected number</strong> <span class="math inline">\(E(X)\)</span><strong>:</strong></p>
+<p><span class="math display">\[
+E(X) = 1(0.02) + 2(0.48) + 3(0.25) + 4(0.10) + 5(0.10) + 6(0.05) = 2.93
+\]</span></p>
+<p><strong>c) Fewer than three (</strong><span class="math inline">\(X &lt; 3\)</span><strong>):</strong></p>
+<p><span class="math display">\[
+P(X &lt; 3) = P(X=1) + P(X=2) = 0.02 + 0.48 = 0.50
+\]</span></p>
+<p><strong>d) At least four (</strong><span class="math inline">\(X \ge 4\)</span><strong>):</strong></p>
+<p><span class="math display">\[
+P(X \ge 4) = P(X=4) + P(X=5) + P(X=6) = 0.10 + 0.10 + 0.05 = 0.25
+\]</span></p>
+<p><strong>R Verification:</strong></p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>; p <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.02</span>, <span class="fl">0.48</span>, <span class="fl">0.25</span>, <span class="fl">0.10</span>, <span class="fl">0.10</span>, <span class="fl">0.05</span>)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">EX =</span> <span class="fu">sum</span>(x <span class="sc">*</span> p), <span class="at">P_lt_3 =</span> <span class="fu">sum</span>(p[x <span class="sc">&lt;</span> <span class="dv">3</span>]), <span class="at">P_ge_4 =</span> <span class="fu">sum</span>(p[x <span class="sc">&gt;=</span> <span class="dv">4</span>]))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="past-paper-2" class="level4">
+<h4 class="anchored" data-anchor-id="past-paper-2">Past Paper 2</h4>
+<p>In the mechanical engineering laboratory, there are 20 hydraulic pressure gauges used for testing the performance of fluid power systems. A recent inspection reveals that 7 of these gauges are malfunctioning, which could lead to inaccurate pressure readings during critical experiments. Suppose 6 gauges are randomly selected for calibration testing: a) What is the probability that precisely 2 of them will be malfunctioning? b) What is the probability that none of the selected gauges are malfunctioning?</p>
+<div class="solution-box" data-markdown="1">
+<p><strong>Solution:</strong></p>
+<p>Let <span class="math inline">\(X \sim \text{Hypergeometric}(N = 20, K = 7, n = 6)\)</span> be the number of malfunctioning gauges selected.</p>
+<p><strong>a) Precisely 2 malfunctioning:</strong></p>
+<p><span class="math display">\[
+P(X = 2) = \frac{\binom{7}{2}\binom{13}{4}}{\binom{20}{6}} = \frac{21 \times 715}{38760} = \frac{15015}{38760} \approx 0.3874
+\]</span></p>
+<p><strong>b) None malfunctioning (</strong><span class="math inline">\(X = 0\)</span><strong>):</strong></p>
+<p><span class="math display">\[
+P(X = 0) = \frac{\binom{7}{0}\binom{13}{6}}{\binom{20}{6}} = \frac{1 \times 1716}{38760} \approx 0.0443
+\]</span></p>
+<p><strong>R Verification:</strong></p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dhyper</span>(<span class="dv">2</span>, <span class="dv">7</span>, <span class="dv">13</span>, <span class="dv">6</span>) <span class="co"># a</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dhyper</span>(<span class="dv">0</span>, <span class="dv">7</span>, <span class="dv">13</span>, <span class="dv">6</span>) <span class="co"># b</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="past-paper-3" class="level4">
+<h4 class="anchored" data-anchor-id="past-paper-3">Past Paper 3</h4>
+<p>In celebration of the Computer Engineering Department’s launch of a new high-performance computing lab, a feedback survey was conducted among students who attended the inauguration event. The survey revealed a strong 65% satisfaction rate. To better understand feedback trends, the department analyzed the probabilities associated with satisfaction levels in randomly selected groups of 12 student attendees. a) What is the probability of having exactly five satisfied attendees? b) Find the probability of encountering more than five satisfied attendees. c) Find the probability that there are three or fewer satisfied attendees.</p>
+<div class="solution-box" data-markdown="1">
+<p><strong>Solution:</strong></p>
+<p>Let <span class="math inline">\(X \sim \text{Binomial}(n = 12, p = 0.65)\)</span>.</p>
+<p><strong>a) Exactly 5 satisfied:</strong></p>
+<p><span class="math display">\[
+P(X = 5) = \binom{12}{5}(0.65)^5(0.35)^7 \approx 0.0591
+\]</span></p>
+<p><strong>b) More than 5 satisfied (</strong><span class="math inline">\(X &gt; 5\)</span><strong>):</strong></p>
+<p><span class="math display">\[
+P(X &gt; 5) = 1 - P(X \le 5) \approx 1 - 0.0846 = 0.9154
+\]</span></p>
+<p><strong>c) Three or fewer satisfied (</strong><span class="math inline">\(X \le 3\)</span><strong>):</strong></p>
+<p><span class="math display">\[
+P(X \le 3) = \sum_{x=0}^{3} \binom{12}{x}(0.65)^x(0.35)^{12-x} \approx 0.0056
+\]</span></p>
+<p><strong>R Verification:</strong></p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dbinom</span>(<span class="dv">5</span>, <span class="dv">12</span>, <span class="fl">0.65</span>)     <span class="co"># a</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">pbinom</span>(<span class="dv">5</span>, <span class="dv">12</span>, <span class="fl">0.65</span>) <span class="co"># b</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="fu">pbinom</span>(<span class="dv">3</span>, <span class="dv">12</span>, <span class="fl">0.65</span>)     <span class="co"># c</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="past-paper-4" class="level4">
+<h4 class="anchored" data-anchor-id="past-paper-4">Past Paper 4</h4>
+<p>The Mechanical Testing and Calibration Laboratory at the University of Jaffna oversees quality control for various mechanical engineering projects. The lab maintains 15 universal testing machines. Historically, data shows that 32% of these machines drift out of calibration during intensive use periods. a) If 9 machines are randomly chosen, what is the probability that exactly three of them will be out of calibration? b) What is the probability that none of the selected machines are out of calibration?</p>
+<div class="solution-box" data-markdown="1">
+<p><strong>Solution:</strong></p>
+<p>Using the historical rate <span class="math inline">\(p = 0.32\)</span> with <span class="math inline">\(n = 9\)</span> machines, <span class="math inline">\(X \sim \text{Binomial}(9, 0.32)\)</span>:</p>
+<p><strong>a) Exactly 3 out of calibration:</strong></p>
+<p><span class="math display">\[
+P(X = 3) = \binom{9}{3}(0.32)^3(0.68)^6 = 84 \times 0.032768 \times 0.098867 \approx 0.2721
+\]</span></p>
+<p><strong>b) None out of calibration (</strong><span class="math inline">\(X = 0\)</span><strong>):</strong></p>
+<p><span class="math display">\[
+P(X = 0) = (0.68)^9 \approx 0.0311
+\]</span></p>
+<p><strong>R Verification:</strong></p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dbinom</span>(<span class="dv">3</span>, <span class="dv">9</span>, <span class="fl">0.32</span>) <span class="co"># a</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dbinom</span>(<span class="dv">0</span>, <span class="dv">9</span>, <span class="fl">0.32</span>) <span class="co"># b</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="past-paper-5" class="level4">
+<h4 class="anchored" data-anchor-id="past-paper-5">Past Paper 5</h4>
+<p>A laboratory handles fatigue testing for an aircraft alloy component. Historical data shows that fatigue micro-cracks appear in the alloy at an average rate of 3 cracks per 10-meter length of the test specimen under cyclic loading. a) What is the probability that a randomly selected 10-meter test specimen from this project will have exactly 5 micro-cracks? b) For longer specimens (20 meters) used in full-scale fatigue testing, what is the probability of finding fewer than 4 micro-cracks?</p>
+<div class="solution-box" data-markdown="1">
+<p><strong>Solution:</strong></p>
+<p><strong>a) Exactly 5 cracks in 10 meters (</strong><span class="math inline">\(\lambda = 3\)</span><strong>):</strong></p>
+<p><span class="math display">\[
+P(X = 5) = \frac{e^{-3} 3^5}{5!} = \frac{243 e^{-3}}{120} = 2.025 e^{-3} \approx 0.1008
+\]</span></p>
+<p><strong>b) Fewer than 4 cracks in 20 meters (</strong><span class="math inline">\(\lambda = 3 \times 2 = 6\)</span><strong>):</strong></p>
+<p><span class="math display">\[
+P(Y &lt; 4) = P(Y \le 3) = e^{-6}\left(1 + 6 + \frac{36}{2} + \frac{216}{6}\right) = 61e^{-6} \approx 0.1512
+\]</span></p>
+<p><strong>R Verification:</strong></p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dpois</span>(<span class="dv">5</span>, <span class="dv">3</span>) <span class="co"># a</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ppois</span>(<span class="dv">3</span>, <span class="dv">6</span>) <span class="co"># b</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="past-paper-6" class="level4">
+<h4 class="anchored" data-anchor-id="past-paper-6">Past Paper 6</h4>
+<p>A digital communication system is used to monitor bit errors in a data transmission link. Bit errors occur randomly and independently. Historical data shows that, on average, 2.00 bit errors are detected in any 30-second interval under normal operating conditions. a) What is the probability that no bit errors are detected in a one-minute interval? b) What is the probability of observing at least five but not more than eight bit errors in two minutes of observation? c) Suppose the system has a defect such that each bit error detection has a 15% chance of being a false alarm. If 10 bit errors are detected in a 5-minute interval, what is the probability that exactly 2 of them are false alarms? d) In a dataset of 100 bit error detections, 15 are known to be due to a specific type of impulse noise. If 10 detections are randomly selected for analysis, what is the probability that at least 3 of them are due to this impulse noise?</p>
+<div class="solution-box" data-markdown="1">
+<p><strong>Solution:</strong></p>
+<p><strong>a) No bit errors in 1 minute (</strong><span class="math inline">\(\lambda = 2 \times 2 = 4\)</span><strong>):</strong></p>
+<p><span class="math display">\[
+P(X = 0) = e^{-4} \approx 0.0183
+\]</span></p>
+<p><strong>b) Between 5 and 8 bit errors inclusive in 2 minutes (</strong><span class="math inline">\(\lambda = 2 \times 4 = 8\)</span><strong>):</strong></p>
+<p><span class="math display">\[
+P(5 \le Y \le 8) = P(Y \le 8) - P(Y \le 4) \approx 0.5925 - 0.0996 = 0.4929
+\]</span></p>
+<p><strong>c) Exactly 2 false alarms out of 10 (</strong><span class="math inline">\(Z \sim \text{Binomial}(10, 0.15)\)</span><strong>):</strong></p>
+<p><span class="math display">\[
+P(Z = 2) = \binom{10}{2}(0.15)^2(0.85)^8 = 45 \times 0.0225 \times 0.27249 \approx 0.2759
+\]</span></p>
+<p><strong>d) At least 3 due to impulse noise (</strong><span class="math inline">\(W \sim \text{Hypergeometric}(N = 100, K = 15, n = 10)\)</span><strong>):</strong></p>
+<p><span class="math display">\[
+P(W \ge 3) = 1 - P(W \le 2) = 1 - \sum_{w=0}^{2} \frac{\binom{15}{w}\binom{85}{10-w}}{\binom{100}{10}} \approx 1 - 0.8300 = 0.1700
+\]</span></p>
+<p><strong>R Verification:</strong></p>
+<div class="sourceCode" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dpois</span>(<span class="dv">0</span>, <span class="dv">4</span>)                     <span class="co"># a</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ppois</span>(<span class="dv">8</span>, <span class="dv">8</span>) <span class="sc">-</span> <span class="fu">ppois</span>(<span class="dv">4</span>, <span class="dv">8</span>)       <span class="co"># b</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="fu">dbinom</span>(<span class="dv">2</span>, <span class="dv">10</span>, <span class="fl">0.15</span>)             <span class="co"># c</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">phyper</span>(<span class="dv">2</span>, <span class="dv">15</span>, <span class="dv">85</span>, <span class="dv">10</span>)       <span class="co"># d</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="past-paper-7" class="level4">
+<h4 class="anchored" data-anchor-id="past-paper-7">Past Paper 7</h4>
+<p>At the Faculty of Engineering, University of Jaffna, all second-year engineering students are required to complete a practical project in the Embedded Systems Laboratory. The lab assistant randomly inspects 10% of returned toolkits for missing or damaged items. If any inspected toolkit is found incomplete or damaged, then all toolkits from that project submission batch are thoroughly inspected before being reissued. Suppose a batch of 60 toolkits is returned, and exactly 2 of these 60 toolkits are missing essential components. a) What is the probability that all 60 toolkits in the batch will end up being inspected? b) If the lab assistant instead inspects 15% of the batch initially (instead of 10%), how does this change affect the probability that all toolkits in the batch are inspected?</p>
+<div class="solution-box" data-markdown="1">
+<p><strong>Solution:</strong></p>
+<p>Let <span class="math inline">\(X\)</span> be the number of incomplete toolkits found in the initial sample. All 60 toolkits are inspected if <span class="math inline">\(X \ge 1\)</span>.</p>
+<p><strong>a) Initial 10% inspection (</strong><span class="math inline">\(n = 0.10 \times 60 = 6\)</span> <strong>toolkits):</strong> <span class="math inline">\(X \sim \text{Hypergeometric}(N = 60, K = 2, n = 6)\)</span>:</p>
+<p><span class="math display">\[
+P(X \ge 1) = 1 - P(X = 0) = 1 - \frac{\binom{2}{0}\binom{58}{6}}{\binom{60}{6}} = 1 - \frac{54 \times 53}{60 \times 59} = 1 - \frac{2862}{3540} = \frac{678}{3540} \approx 0.1915
+\]</span></p>
+<p><strong>b) Initial 15% inspection (</strong><span class="math inline">\(n = 0.15 \times 60 = 9\)</span> <strong>toolkits):</strong> <span class="math inline">\(X \sim \text{Hypergeometric}(N = 60, K = 2, n = 9)\)</span>:</p>
+<p><span class="math display">\[
+P(X \ge 1) = 1 - \frac{\binom{2}{0}\binom{58}{9}}{\binom{60}{9}} = 1 - \frac{51 \times 50}{60 \times 59} = 1 - \frac{2550}{3540} = \frac{990}{3540} \approx 0.2797
+\]</span></p>
+<p><strong>Effect:</strong> Increasing the initial sample from 10% to 15% increases the probability of detecting a missing component (and inspecting the full batch) from <strong>19.15%</strong> to <strong>27.97%</strong> (an increase of <strong>8.81 percentage points</strong>).</p>
+<p><strong>R Verification:</strong></p>
+<div class="sourceCode" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>p10 <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">dhyper</span>(<span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">58</span>, <span class="dv">6</span>)</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>p15 <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">dhyper</span>(<span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">58</span>, <span class="dv">9</span>)</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">p10 =</span> p10, <span class="at">p15 =</span> p15, <span class="at">diff =</span> p15 <span class="sc">-</span> p10)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="past-paper-8" class="level4">
+<h4 class="anchored" data-anchor-id="past-paper-8">Past Paper 8</h4>
+<p>The Engineering Students’ Union (ESU) at University of Jaffna has seven members: four women and three men. Three are selected to attend a workshop seminar related to a ragging awareness program, which is held in Colombo. Estimate the following probabilities: a) All three selected will be women. b) At least one woman will be selected.</p>
+<div class="solution-box" data-markdown="1">
+<p><strong>Solution:</strong></p>
+<p>Let <span class="math inline">\(X \sim \text{Hypergeometric}(N = 7, K = 4, n = 3)\)</span> be the number of women selected. Total combinations: <span class="math inline">\(\binom{7}{3} = 35\)</span>.</p>
+<p><strong>a) All three selected will be women (</strong><span class="math inline">\(X = 3\)</span><strong>):</strong></p>
+<p><span class="math display">\[
+P(X = 3) = \frac{\binom{4}{3}\binom{3}{0}}{\binom{7}{3}} = \frac{4 \times 1}{35} = \frac{4}{35} \approx 0.1143
+\]</span></p>
+<p><strong>b) At least one woman will be selected (</strong><span class="math inline">\(X \ge 1\)</span><strong>):</strong></p>
+<p><span class="math display">\[
+P(X \ge 1) = 1 - P(X = 0) = 1 - \frac{\binom{4}{0}\binom{3}{3}}{\binom{7}{3}} = 1 - \frac{1 \times 1}{35} = \frac{34}{35} \approx 0.9714
+\]</span></p>
+<p><strong>R Verification:</strong></p>
+<div class="sourceCode" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dhyper</span>(<span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">3</span>, <span class="dv">3</span>)     <span class="co"># a</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">dhyper</span>(<span class="dv">0</span>, <span class="dv">4</span>, <span class="dv">3</span>, <span class="dv">3</span>) <span class="co"># b</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Back to <a href="..">course schedule</a> ⏎</p>
 
 
+</section>
+</section>
 </section>
 
 </main> <!-- /main -->
