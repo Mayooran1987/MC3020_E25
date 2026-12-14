@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Week 1 (30-11-26 to 04-12-26) – MC3020 - Probability and Statistics</title>
+<title>week-1 – MC3020 - Probability and Statistics</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -19,6 +19,40 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -70,9 +104,38 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
-<meta property="og:title" content="Week 1 (30-11-26 to 04-12-26) – MC3020 - Probability and Statistics">
-<meta property="og:description" content="Welcome to MC3020">
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="MC3020 - Probability and Statistics">
+<meta property="og:description" content="Homepage for MC3020 - Probability and Statistics at University of Jaffna.">
 <meta property="og:site_name" content="MC3020 - Probability and Statistics">
 </head>
 
@@ -329,35 +392,39 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#prepare" id="toc-prepare" class="nav-link active" data-scroll-target="#prepare">Prepare</a></li>
+  <li><a href="#title-week-1-30-11-26-to-02-12-26" id="toc-title-week-1-30-11-26-to-02-12-26" class="nav-link active" data-scroll-target="#title-week-1-30-11-26-to-02-12-26">title: “Week 1 (30-11-26 to 02-12-26)”</a></li>
+  <li><a href="#prepare" id="toc-prepare" class="nav-link" data-scroll-target="#prepare">Prepare</a></li>
   <li><a href="#participate" id="toc-participate" class="nav-link" data-scroll-target="#participate">Participate</a></li>
-  <li><a href="#practice" id="toc-practice" class="nav-link" data-scroll-target="#practice">Practice</a></li>
+  <li><a href="#practice-problems" id="toc-practice-problems" class="nav-link" data-scroll-target="#practice-problems">📋 Practice Problems</a>
+  <ul class="collapse">
+  <li><a href="#problem-1" id="toc-problem-1" class="nav-link" data-scroll-target="#problem-1">Problem 1</a></li>
+  <li><a href="#problem-2" id="toc-problem-2" class="nav-link" data-scroll-target="#problem-2">Problem 2</a></li>
+  <li><a href="#problem-3" id="toc-problem-3" class="nav-link" data-scroll-target="#problem-3">Problem 3</a></li>
+  <li><a href="#problem-4" id="toc-problem-4" class="nav-link" data-scroll-target="#problem-4">Problem 4</a></li>
+  <li><a href="#problem-5" id="toc-problem-5" class="nav-link" data-scroll-target="#problem-5">Problem 5</a></li>
+  <li><a href="#problem-6" id="toc-problem-6" class="nav-link" data-scroll-target="#problem-6">Problem 6</a></li>
+  </ul></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises">📋 Exercises</a>
+  <ul class="collapse">
+  <li><a href="#exercise-1" id="toc-exercise-1" class="nav-link" data-scroll-target="#exercise-1">Exercise 1</a></li>
+  <li><a href="#exercise-2" id="toc-exercise-2" class="nav-link" data-scroll-target="#exercise-2">Exercise 2</a></li>
+  <li><a href="#exercise-3" id="toc-exercise-3" class="nav-link" data-scroll-target="#exercise-3">Exercise 3</a></li>
+  <li><a href="#exercise-4" id="toc-exercise-4" class="nav-link" data-scroll-target="#exercise-4">Exercise 4</a></li>
+  <li><a href="#exercise-5" id="toc-exercise-5" class="nav-link" data-scroll-target="#exercise-5">Exercise 5</a></li>
+  <li><a href="#exercise-6" id="toc-exercise-6" class="nav-link" data-scroll-target="#exercise-6">Exercise 6</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/Mayooran1987/MC3020_E25/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content column-body" id="quarto-document-content">
-
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../weeks/week-1.html">Weekly materials</a></li><li class="breadcrumb-item"><a href="../weeks/week-1.html">Week 1</a></li></ol></nav>
-<div class="quarto-title">
-<h1 class="title">Week 1 (30-11-26 to 04-12-26)</h1>
-<p class="subtitle lead">Welcome to MC3020</p>
-</div>
+<main class="content column-body" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../weeks/week-1.html">Weekly materials</a></li><li class="breadcrumb-item"><a href="../weeks/week-1.html">Week 1</a></li></ol></nav></header>
 
 
 
-<div class="quarto-title-meta column-body">
 
-    
-  
-    
-  </div>
-  
-
-
-</header>
-
-
+<section id="title-week-1-30-11-26-to-02-12-26" class="level2">
+<h2 class="anchored" data-anchor-id="title-week-1-30-11-26-to-02-12-26">title: “Week 1 (30-11-26 to 02-12-26)”</h2>
+</section>
 <section id="prepare" class="level2">
 <h2 class="anchored" data-anchor-id="prepare">Prepare</h2>
 <p>📖 Read the <a href="..\course-syllabus.html">syllabus</a></p>
@@ -365,127 +432,446 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="participate" class="level2">
 <h2 class="anchored" data-anchor-id="participate">Participate</h2>
-<p>🖥️ <a href="https://github.com/Mayooran1987/MC3020_E25/raw/main/Lect_1_E25.pdf">Lecture 1</a> - Introduction to Probability</p>
-<!-- ```{=html} -->
-<!-- <iframe src="https://view.officeapps.live.com/op/embed.aspx?src=https%3A%2F%2Fraw%2Egithubusercontent%2Ecom%3A443%2FMayooran1987%2FMC3020%5FE25%2Frefs%2Fheads%2Fmain%2FLect%5F1%2Epptx&amp;wdAr=1.3333333333333333" width="1026px" height="793px" frameborder="0">This is an embedded <a target="_blank" href="https://office.com">Microsoft Office</a> presentation, powered by <a target="_blank" href="https://office.com/webapps">Office</a>.</iframe> -->
-<!-- ``` -->
-<iframe src="https://docs.google.com/viewer?url=https://raw.githubusercontent.com/Mayooran1987/MC3020_E25/main/Lect_1_E25.pdf&amp;embedded=true" width="100%" height="793px" frameborder="0"></iframe>
+<p>🖥️ <a href="https://github.com/Mayooran1987/MC3020_E24/raw/main/Lect_1.pptx">Lecture 1</a> - Introduction to Probability</p>
+<hr>
+<hr>
+<style>
+.solution-box {
+  display: none;
+  margin-top: 10px;
+  padding: 15px;
+  border-left: 4px solid #2b6cb0;
+  background-color: #f8fafc;
+  border-radius: 4px;
+}
+.unlocked .solution-box {
+  display: block;
+}
+.password-panel {
+  background-color: #edf2f7;
+  padding: 15px 20px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e0;
+  margin: 20px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.password-panel input {
+  padding: 8px 12px;
+  border: 1px solid #a0aec0;
+  border-radius: 4px;
+  font-size: 14px;
+}
+.password-panel button {
+  padding: 8px 16px;
+  background-color: #2b6cb0;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.password-panel button:hover {
+  background-color: #2c5282;
+}
+.password-status {
+  font-size: 14px;
+  font-weight: 600;
+}
+</style>
+<div id="auth-panel" class="password-panel">
+<p>🔒 <strong>Answer Manual Locked:</strong> Enter password to view solutions: <input type="password" id="manual-password" placeholder="Enter password..." onkeypress="if(event.key === 'Enter') unlockSolutions()"> <button onclick="unlockSolutions()">Unlock Solutions</button></p>
+</div>
+<script>
+// Default Password: "MC3020" (Change the string inside check below to set your custom password)
+function unlockSolutions() {
+  const input = document.getElementById('manual-password').value;
+  const status = document.getElementById('password-status');
+  
+  if (input === "Mc3020_E25") {
+    document.body.classList.add('unlocked');
+    status.style.color = "#2f855a";
+    status.textContent = "🔓 Solutions Unlocked!";
+    document.getElementById('manual-password').value = "";
+  } else {
+    status.style.color = "#c53030";
+    status.textContent = "❌ Incorrect password. Try again.";
+  }
+}
+</script>
 </section>
-<section id="practice" class="level2">
-<h2 class="anchored" data-anchor-id="practice">Practice</h2>
-<p><strong>📋 Practice Problems</strong></p>
-<ol type="1">
-<li><p>In a batch of 100 final-year engineering students, 54 took Robotics as an optional subject, 69 took Environmental Engineering as an optional subject, and 35 took both Robotics and Environmental Engineering. If one of these students is selected at random, find the probability that:</p>
+<section id="practice-problems" class="level2">
+<h2 class="anchored" data-anchor-id="practice-problems">📋 Practice Problems</h2>
+<section id="problem-1" class="level3">
+<h3 class="anchored" data-anchor-id="problem-1">Problem 1</h3>
+<p>In a batch of 100 final-year engineering students, 54 took Robotics as an optional subject, 69 took Environmental Engineering as an optional subject, and 35 took both Robotics and Environmental Engineering. If one of these students is selected at random, find the probability that:</p>
 <ol type="a">
 <li>the student took Robotics or Environmental Engineering.</li>
 <li>the student did not take either of these subjects.</li>
 <li>the student took Environmental Engineering but not Robotics.</li>
-</ol></li>
-<li><p>From past experience, a stockbroker believes that under present economic conditions a customer will invest in tax-free bonds with a probability of 0.6, will invest in mutual funds with a probability of 0.3, and will invest in both tax-free bonds and mutual funds with a probability of 0.15. At this time, find the probability that a customer will invest</p>
+</ol>
+<div class="solution-box" data-markdown="1">
+<p><strong>Solution:</strong></p>
+<p>Let:</p>
+<ul>
+<li><p><span class="math inline">\(R\)</span>: Student took Robotics, <span class="math inline">\(P(R) = \frac{54}{100} = 0.54\)</span></p></li>
+<li><p><span class="math inline">\(E\)</span>: Student took Environmental Engineering, <span class="math inline">\(P(E) = \frac{69}{100} = 0.69\)</span></p></li>
+<li><p><span class="math inline">\(P(R \cap E) = \frac{35}{100} = 0.35\)</span></p></li>
+</ul>
+<p><strong>a) Robotics or Environmental Engineering:</strong></p>
+<p><span class="math display">\[
+P(R \cup E) = P(R) + P(E) - P(R \cap E) = 0.54 + 0.69 - 0.35 = 0.88
+\]</span></p>
+<p><strong>b) Neither subject:</strong></p>
+<p><span class="math display">\[
+P(R^c \cap E^c) = 1 - P(R \cup E) = 1 - 0.88 = 0.12
+\]</span></p>
+<p><strong>c) Environmental Engineering but not Robotics:</strong></p>
+<p><span class="math display">\[
+P(E \cap R^c) = P(E) - P(R \cap E) = 0.69 - 0.35 = 0.34
+\]</span></p>
+<p><strong>R Verification:</strong></p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>p_R <span class="ot">&lt;-</span> <span class="fl">0.54</span>; p_E <span class="ot">&lt;-</span> <span class="fl">0.69</span>; p_RE <span class="ot">&lt;-</span> <span class="fl">0.35</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>p_R <span class="sc">+</span> p_E <span class="sc">-</span> p_RE       <span class="co"># a</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> (p_R <span class="sc">+</span> p_E <span class="sc">-</span> p_RE) <span class="co"># b</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>p_E <span class="sc">-</span> p_RE             <span class="co"># c</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="problem-2" class="level3">
+<h3 class="anchored" data-anchor-id="problem-2">Problem 2</h3>
+<p>From past experience, a stockbroker believes that under present economic conditions a customer will invest in tax-free bonds with a probability of 0.6, will invest in mutual funds with a probability of 0.3, and will invest in both tax-free bonds and mutual funds with a probability of 0.15. At this time, find the probability that a customer will invest:</p>
 <ol type="a">
 <li>in either tax-free bonds or mutual funds.</li>
 <li>in neither tax-free bonds nor mutual funds.</li>
 <li>given that a customer invests in mutual funds, what is the probability that they also invest in tax-free bonds?</li>
-</ol></li>
-<li><p>Interest centers around the life of an electronic component. Suppose it is known that the probability that the component survives for more than 6000 hours is 0.42. Suppose also that the probability that the component survives no longer than 4000 hours is 0.04.</p>
+</ol>
+<div class="solution-box" data-markdown="1">
+<p><strong>Solution:</strong></p>
+<p>Let:</p>
+<ul>
+<li><p><span class="math inline">\(B\)</span>: Customer invests in tax-free bonds, <span class="math inline">\(P(B) = 0.60\)</span></p></li>
+<li><p><span class="math inline">\(M\)</span>: Customer invests in mutual funds, <span class="math inline">\(P(M) = 0.30\)</span></p></li>
+<li><p><span class="math inline">\(P(B \cap M) = 0.15\)</span></p></li>
+</ul>
+<p><strong>a) Either tax-free bonds or mutual funds:</strong></p>
+<p><span class="math display">\[
+P(B \cup M) = P(B) + P(M) - P(B \cap M) = 0.60 + 0.30 - 0.15 = 0.75
+\]</span></p>
+<p><strong>b) Neither:</strong></p>
+<p><span class="math display">\[
+P(B^c \cap M^c) = 1 - P(B \cup M) = 1 - 0.75 = 0.25
+\]</span></p>
+<p><strong>c) Bonds given mutual funds:</strong></p>
+<p><span class="math display">\[
+P(B \mid M) = \frac{P(B \cap M)}{P(M)} = \frac{0.15}{0.30} = 0.50
+\]</span></p>
+<p><strong>R Verification:</strong></p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>p_B <span class="ot">&lt;-</span> <span class="fl">0.60</span>; p_M <span class="ot">&lt;-</span> <span class="fl">0.30</span>; p_BM <span class="ot">&lt;-</span> <span class="fl">0.15</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>p_B <span class="sc">+</span> p_M <span class="sc">-</span> p_BM       <span class="co"># a</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> (p_B <span class="sc">+</span> p_M <span class="sc">-</span> p_BM) <span class="co"># b</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>p_BM <span class="sc">/</span> p_M             <span class="co"># c</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="problem-3" class="level3">
+<h3 class="anchored" data-anchor-id="problem-3">Problem 3</h3>
+<p>Interest centers around the life of an electronic component. Suppose it is known that the probability that the component survives for more than 6000 hours is 0.42. Suppose also that the probability that the component survives no longer than 4000 hours is 0.04.</p>
 <ol type="a">
 <li>What is the probability that the life of the component is less than or equal to 6000 hours?</li>
-<li>What is the probability that the life is greater than 4000 hours.</li>
-</ol></li>
-<li><p>One bag contains 4 white balls and 3 black balls, and a second bag contains 3 white balls and 5 black balls. One ball is drawn from the first bag and placed unseen in the second bag. What is the probability that a ball now drawn from the second bag is black?</p></li>
-<li><p>A random sample of 200 adults are classified below by sex and their level of education attained.</p>
+<li>What is the probability that the life is greater than 4000 hours?</li>
+</ol>
+<div class="solution-box" data-markdown="1">
+<p><strong>Solution:</strong></p>
+<p>Let <span class="math inline">\(T\)</span> be the life of the component (in hours). Given:</p>
+<ul>
+<li><p><span class="math inline">\(P(T &gt; 6000) = 0.42\)</span></p></li>
+<li><p><span class="math inline">\(P(T \le 4000) = 0.04\)</span></p></li>
+</ul>
+<p><strong>a) Life less than or equal to 6000 hours (complement rule):</strong></p>
+<p><span class="math display">\[
+P(T \le 6000) = 1 - P(T &gt; 6000) = 1 - 0.42 = 0.58
+\]</span></p>
+<p><strong>b) Life greater than 4000 hours (complement rule):</strong></p>
+<p><span class="math display">\[
+P(T &gt; 4000) = 1 - P(T \le 4000) = 1 - 0.04 = 0.96
+\]</span></p>
+<p><strong>R Verification:</strong></p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.42</span> <span class="co"># a</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.04</span> <span class="co"># b</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="problem-4" class="level3">
+<h3 class="anchored" data-anchor-id="problem-4">Problem 4</h3>
+<p>One bag contains 4 white balls and 3 black balls, and a second bag contains 3 white balls and 5 black balls. One ball is drawn from the first bag and placed unseen in the second bag. What is the probability that a ball now drawn from the second bag is black?</p>
+<div class="solution-box" data-markdown="1">
+<p><strong>Solution:</strong></p>
+<p>Let:</p>
+<ul>
+<li><p><span class="math inline">\(W_1\)</span>: White ball transferred from Bag 1, <span class="math inline">\(P(W_1) = \frac{4}{7}\)</span></p></li>
+<li><p><span class="math inline">\(B_1\)</span>: Black ball transferred from Bag 1, <span class="math inline">\(P(B_1) = \frac{3}{7}\)</span></p></li>
+<li><p><span class="math inline">\(B_2\)</span>: Black ball drawn from Bag 2 afterwards</p></li>
+</ul>
+<p>After the transfer, Bag 2 holds 9 balls:</p>
+<ul>
+<li><p>If a white ball was moved: <span class="math inline">\(4W, 5B \implies P(B_2 \mid W_1) = \frac{5}{9}\)</span></p></li>
+<li><p>If a black ball was moved: <span class="math inline">\(3W, 6B \implies P(B_2 \mid B_1) = \frac{6}{9}\)</span></p></li>
+</ul>
+<p>By the Law of Total Probability:</p>
+<p><span class="math display">\[
+P(B_2) = P(B_2 \mid W_1)P(W_1) + P(B_2 \mid B_1)P(B_1) = \frac{5}{9} \times \frac{4}{7} + \frac{6}{9} \times \frac{3}{7} = \frac{20}{63} + \frac{18}{63} = \frac{38}{63} \approx 0.6032
+\]</span></p>
+<p><strong>R Verification:</strong></p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>(<span class="dv">5</span><span class="sc">/</span><span class="dv">9</span>)<span class="sc">*</span>(<span class="dv">4</span><span class="sc">/</span><span class="dv">7</span>) <span class="sc">+</span> (<span class="dv">6</span><span class="sc">/</span><span class="dv">9</span>)<span class="sc">*</span>(<span class="dv">3</span><span class="sc">/</span><span class="dv">7</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="problem-5" class="level3">
+<h3 class="anchored" data-anchor-id="problem-5">Problem 5</h3>
+<p>A random sample of 200 adults are classified below by sex and their level of education attained.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th style="text-align: center;">Education</th>
-<th style="text-align: center;">Male</th>
-<th style="text-align: center;">Female</th>
+<th>Education</th>
+<th>Male</th>
+<th>Female</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: center;">Elementary</td>
-<td style="text-align: center;">38</td>
-<td style="text-align: center;">45</td>
+<td><strong>Elementary</strong></td>
+<td>38</td>
+<td>45</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Secondary</td>
-<td style="text-align: center;">28</td>
-<td style="text-align: center;">50</td>
+<td><strong>Secondary</strong></td>
+<td>28</td>
+<td>50</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">College</td>
-<td style="text-align: center;">22</td>
-<td style="text-align: center;">17</td>
+<td><strong>College</strong></td>
+<td>22</td>
+<td>17</td>
 </tr>
 </tbody>
 </table>
 <ol type="a">
 <li>Find the probability that the person is a male, given that the person has a secondary education.</li>
 <li>Find the probability that the person does not have a college degree, given that the person is a female.</li>
-</ol></li>
-<li><p>In an office there are two boxes of thumb drives: Box A<sub>1</sub> contains seven 100GB drives and three 500 GB drives, and box A<sub>2</sub> contains two 100 GB drives and eight 500 GB drives. A person is handed a box at random with prior probabilities P(A<sub>1</sub>) = 2/3 and P(A<sub>2</sub>) = 1/3 , possibly due to the boxes’ respective locations. A drive is then selected at random and the event B occurs if it is a 500 GB drive. Using an equally likely assumption for each drive in the selected box, compute P(A<sub>1</sub>|B) and P(A<sub>2</sub>|B).</p></li>
 </ol>
-<p><strong>📋 Exercises</strong></p>
-<ol type="1">
-<li><p>A manufacturing company produces electronic components. The probability that a component has a wiring defect is 0.30, while the probability that it has a connection defect is 0.25. The probability that a component has both defects is 0.12.</p>
-<p>a. Find the probability that a component has a wiring defect or a connection defect.</p>
-<p>b.Find the probability that a component has neither a wiring defect nor a connection defect.</p></li>
-<li><p>In an electronic equipment testing laboratory, let A be the event that an electronic device fails the performance test, and B be the event that the device produces an unusual vibration but still passes the performance test. The probability of event A is 0.18, and the probability of event B is 0.32.</p>
-<p>a. What is the probability that the electronic device passes the performance test?</p>
-<p>b. What is the probability that the electronic device either fails the performance test or produces an unusual vibration?</p>
-<p>c. What is the probability that the electronic device operates normally (i.e., neither fails the performance test nor produces an unusual vibration)?</p></li>
-<li><p>A survey was conducted among 600 university engineering students to investigate their participation in three extracurricular activities: Sports, Music, and Technical Societies.</p>
+<div class="solution-box" data-markdown="1">
+<p><strong>Solution:</strong></p>
+<p>Totals:</p>
+<ul>
+<li><p>Total Secondary <span class="math inline">\(= 28 + 50 = 78\)</span></p></li>
+<li><p>Total Females <span class="math inline">\(= 45 + 50 + 17 = 112\)</span></p></li>
+<li><p>Females without a college degree <span class="math inline">\(= 45 + 50 = 95\)</span></p></li>
+</ul>
+<p><strong>a)</strong> <span class="math inline">\(P(\text{Male} \mid \text{Secondary})\)</span><strong>:</strong></p>
+<p><span class="math display">\[
+P(\text{Male} \mid \text{Secondary}) = \frac{28}{78} = \frac{14}{39} \approx 0.3590
+\]</span></p>
+<p><strong>b)</strong> <span class="math inline">\(P(\text{Not College} \mid \text{Female})\)</span><strong>:</strong></p>
+<p><span class="math display">\[
+P(\text{Not College} \mid \text{Female}) = \frac{95}{112} \approx 0.8482
+\]</span></p>
+<p>Equivalently, <span class="math inline">\(1 - \frac{17}{112} = \frac{95}{112}\)</span>.</p>
+<p><strong>R Verification:</strong></p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="dv">28</span> <span class="sc">/</span> <span class="dv">78</span>   <span class="co"># a</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="dv">95</span> <span class="sc">/</span> <span class="dv">112</span>  <span class="co"># b</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="problem-6" class="level3">
+<h3 class="anchored" data-anchor-id="problem-6">Problem 6</h3>
+<p>In an office there are two boxes of thumb drives: Box <span class="math inline">\(A_1\)</span> contains seven 100GB drives and three 500GB drives, and box <span class="math inline">\(A_2\)</span> contains two 100GB drives and eight 500GB drives. A person is handed a box at random with prior probabilities <span class="math inline">\(P(A_1) = \frac{2}{3}\)</span> and <span class="math inline">\(P(A_2) = \frac{1}{3}\)</span>, possibly due to the boxes’ respective locations. A drive is then selected at random and the event <span class="math inline">\(B\)</span> occurs if it is a 500GB drive. Using an equally likely assumption for each drive in the selected box, compute <span class="math inline">\(P(A_1 \mid B)\)</span> and <span class="math inline">\(P(A_2 \mid B)\)</span>.</p>
+<div class="solution-box" data-markdown="1">
+<p><strong>Solution:</strong></p>
+<p>Given:</p>
+<ul>
+<li><p><span class="math inline">\(P(A_1) = \frac{2}{3}\)</span>, <span class="math inline">\(P(A_2) = \frac{1}{3}\)</span></p></li>
+<li><p><span class="math inline">\(P(B \mid A_1) = \frac{3}{10}\)</span></p></li>
+<li><p><span class="math inline">\(P(B \mid A_2) = \frac{8}{10}\)</span></p></li>
+</ul>
+<p>Total probability of selecting a 500GB drive:</p>
+<p><span class="math display">\[
+P(B) = P(B \mid A_1)P(A_1) + P(B \mid A_2)P(A_2) = \frac{3}{10} \times \frac{2}{3} + \frac{8}{10} \times \frac{1}{3} = \frac{3}{15} + \frac{4}{15} = \frac{7}{15}
+\]</span></p>
+<p>By Bayes’ Theorem:</p>
+<p><span class="math display">\[
+P(A_1 \mid B) = \frac{P(B \mid A_1)P(A_1)}{P(B)} = \frac{3/15}{7/15} = \frac{3}{7} \approx 0.4286
+\]</span></p>
+<p><span class="math display">\[
+P(A_2 \mid B) = \frac{P(B \mid A_2)P(A_2)}{P(B)} = \frac{4/15}{7/15} = \frac{4}{7} \approx 0.5714
+\]</span></p>
+<p>Check: <span class="math inline">\(\frac{3}{7} + \frac{4}{7} = 1\)</span>.</p>
+<p><strong>R Verification:</strong></p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>p_A <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span><span class="sc">/</span><span class="dv">3</span>, <span class="dv">1</span><span class="sc">/</span><span class="dv">3</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>p_B_given_A <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">3</span><span class="sc">/</span><span class="dv">10</span>, <span class="dv">8</span><span class="sc">/</span><span class="dv">10</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>(p_B_given_A <span class="sc">*</span> p_A) <span class="sc">/</span> <span class="fu">sum</span>(p_B_given_A <span class="sc">*</span> p_A)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+</section>
+<section id="exercises" class="level2">
+<h2 class="anchored" data-anchor-id="exercises">📋 Exercises</h2>
+<section id="exercise-1" class="level3">
+<h3 class="anchored" data-anchor-id="exercise-1">Exercise 1</h3>
+<p>A manufacturing company produces electronic components. The probability that a component has a wiring defect is 0.30, while the probability that it has a connection defect is 0.25. The probability that a component has both defects is 0.12.</p>
+<ol type="a">
+<li>Find the probability that a component has a wiring defect or a connection defect.</li>
+<li>Find the probability that a component has neither a wiring defect nor a connection defect.</li>
+</ol>
+<div class="solution-box" data-markdown="1">
+<p><strong>Solution:</strong></p>
+<p>Let <span class="math inline">\(W\)</span>: wiring defect, <span class="math inline">\(C\)</span>: connection defect. <span class="math inline">\(P(W) = 0.30\)</span>, <span class="math inline">\(P(C) = 0.25\)</span>, <span class="math inline">\(P(W \cap C) = 0.12\)</span>.</p>
+<p><strong>a) Wiring or connection defect:</strong></p>
+<p><span class="math display">\[
+P(W \cup C) = P(W) + P(C) - P(W \cap C) = 0.30 + 0.25 - 0.12 = 0.43
+\]</span></p>
+<p><strong>b) Neither defect:</strong></p>
+<p><span class="math display">\[
+P(W^c \cap C^c) = 1 - P(W \cup C) = 1 - 0.43 = 0.57
+\]</span></p>
+<p><strong>R Verification:</strong></p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>p_union <span class="ot">&lt;-</span> <span class="fl">0.30</span> <span class="sc">+</span> <span class="fl">0.25</span> <span class="sc">-</span> <span class="fl">0.12</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">a =</span> p_union, <span class="at">b =</span> <span class="dv">1</span> <span class="sc">-</span> p_union)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="exercise-2" class="level3">
+<h3 class="anchored" data-anchor-id="exercise-2">Exercise 2</h3>
+<p>In an electronic equipment testing laboratory, let <span class="math inline">\(A\)</span> be the event that an electronic device fails the performance test, and <span class="math inline">\(B\)</span> be the event that the device produces an unusual vibration but still passes the performance test. The probability of event <span class="math inline">\(A\)</span> is 0.18, and the probability of event <span class="math inline">\(B\)</span> is 0.32.</p>
+<ol type="a">
+<li>What is the probability that the electronic device passes the performance test?</li>
+<li>What is the probability that the electronic device either fails the performance test or produces an unusual vibration?</li>
+<li>What is the probability that the electronic device operates normally (i.e., neither fails the performance test nor produces an unusual vibration)?</li>
+</ol>
+<div class="solution-box" data-markdown="1">
+<p><strong>Solution:</strong></p>
+<p>Given <span class="math inline">\(P(A) = 0.18\)</span> and <span class="math inline">\(P(B) = 0.32\)</span>. Event <span class="math inline">\(B\)</span> requires the device to pass, so <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are <strong>mutually exclusive</strong>: <span class="math inline">\(P(A \cap B) = 0\)</span>.</p>
+<p><strong>a) Device passes the test:</strong></p>
+<p><span class="math display">\[
+P(A^c) = 1 - P(A) = 1 - 0.18 = 0.82
+\]</span></p>
+<p><strong>b) Fails the test or produces unusual vibration:</strong></p>
+<p>Since the device either fails (<span class="math inline">\(A\)</span>) or passes with unusual vibration (<span class="math inline">\(B\)</span>), and these cannot happen together:</p>
+<p><span class="math display">\[
+P(A \cup B) = P(A) + P(B) = 0.18 + 0.32 = 0.50
+\]</span></p>
+<p><strong>c) Operates normally:</strong></p>
+<p><span class="math display">\[
+P(A^c \cap B^c) = 1 - P(A \cup B) = 1 - 0.50 = 0.50
+\]</span></p>
+<p><strong>R Verification:</strong></p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>p_A <span class="ot">&lt;-</span> <span class="fl">0.18</span>; p_B <span class="ot">&lt;-</span> <span class="fl">0.32</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> p_A                <span class="co"># a</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>p_A <span class="sc">+</span> p_B              <span class="co"># b</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> (p_A <span class="sc">+</span> p_B)        <span class="co"># c</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="exercise-3" class="level3">
+<h3 class="anchored" data-anchor-id="exercise-3">Exercise 3</h3>
+<p>A survey was conducted among 600 university engineering students to investigate their participation in three extracurricular activities: Sports, Music, and Technical Societies.</p>
 <p>The following information was collected:</p>
-<ol type="1">
-<li><p>250 students participate in Sports.</p></li>
-<li><p>280 students participate in Music activities.</p></li>
-<li><p>220 students participate in Technical Societies.</p></li>
-<li><p>110 students participate in both Sports and Music.</p></li>
-<li><p>90 students participate in both Music and Technical Societies.</p></li>
-<li><p>100 students participate in both Sports and Technical Societies.</p></li>
-<li><p>50 students participate in all three activities.</p></li>
-</ol>
+<ul>
+<li>250 students participate in Sports.</li>
+<li>280 students participate in Music activities.</li>
+<li>220 students participate in Technical Societies.</li>
+<li>110 students participate in both Sports and Music.</li>
+<li>90 students participate in both Music and Technical Societies.</li>
+<li>100 students participate in both Sports and Technical Societies.</li>
+<li>50 students participate in all three activities.</li>
+</ul>
 <p>If one student is selected at random, find the probability that the student:</p>
-<p>(a) Participates in Sports but not in Music.</p>
-<p>(b) Participates in both Music and Technical Societies but not in Sports.</p>
-<p>(c) Participates in neither Sports nor Technical Societies.</p></li>
-<li><p>At an automobile maintenance center, the probability that a vehicle requires an engine service is 0.40. The probability that it requires a battery replacement is 0.30. The probability that it requires both engine service and battery replacement is 0.18.</p>
-<p>a. If a vehicle requires engine service, what is the probability that it also requires battery replacement?</p>
-<p>b. If a vehicle requires battery replacement, what is the probability that it also requires engine service?</p></li>
-<li><p>A study was conducted to investigate the relationship between students’ accommodation type and their mode of travelling to the university. The following information was collected from 200 students.</p>
+<ol type="a">
+<li>Participates in Sports but not in Music.</li>
+<li>Participates in both Music and Technical Societies but not in Sports.</li>
+<li>Participates in neither Sports nor Technical Societies.</li>
+</ol>
+<div class="solution-box" data-markdown="1">
+<p><strong>Solution:</strong></p>
+<p>Let <span class="math inline">\(S\)</span>: Sports, <span class="math inline">\(M\)</span>: Music, <span class="math inline">\(T\)</span>: Technical Societies, with <span class="math inline">\(n = 600\)</span>.</p>
+<p><strong>(a) Sports but not Music:</strong></p>
+<p><span class="math display">\[
+n(S \cap M^c) = n(S) - n(S \cap M) = 250 - 110 = 140
+\]</span></p>
+<p><span class="math display">\[
+P(S \cap M^c) = \frac{140}{600} = \frac{7}{30} \approx 0.2333
+\]</span></p>
+<p><strong>(b) Music and Technical but not Sports:</strong></p>
+<p><span class="math display">\[
+n(M \cap T \cap S^c) = n(M \cap T) - n(S \cap M \cap T) = 90 - 50 = 40
+\]</span></p>
+<p><span class="math display">\[
+P(M \cap T \cap S^c) = \frac{40}{600} = \frac{1}{15} \approx 0.0667
+\]</span></p>
+<p><strong>(c) Neither Sports nor Technical Societies:</strong></p>
+<p><span class="math display">\[
+n(S \cup T) = n(S) + n(T) - n(S \cap T) = 250 + 220 - 100 = 370
+\]</span></p>
+<p><span class="math display">\[
+n(S^c \cap T^c) = 600 - 370 = 230
+\]</span></p>
+<p><span class="math display">\[
+P(S^c \cap T^c) = \frac{230}{600} = \frac{23}{60} \approx 0.3833
+\]</span></p>
+<p><strong>R Verification:</strong></p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">600</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>(<span class="dv">250</span> <span class="sc">-</span> <span class="dv">110</span>) <span class="sc">/</span> n               <span class="co"># a</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>(<span class="dv">90</span> <span class="sc">-</span> <span class="dv">50</span>) <span class="sc">/</span> n                 <span class="co"># b</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>(n <span class="sc">-</span> (<span class="dv">250</span> <span class="sc">+</span> <span class="dv">220</span> <span class="sc">-</span> <span class="dv">100</span>)) <span class="sc">/</span> n   <span class="co"># c</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="exercise-4" class="level3">
+<h3 class="anchored" data-anchor-id="exercise-4">Exercise 4</h3>
+<p>At an automobile maintenance center, the probability that a vehicle requires an engine service is 0.40. The probability that it requires a battery replacement is 0.30. The probability that it requires both engine service and battery replacement is 0.18.</p>
+<ol type="a">
+<li>If a vehicle requires engine service, what is the probability that it also requires battery replacement?</li>
+<li>If a vehicle requires battery replacement, what is the probability that it also requires engine service?</li>
+</ol>
+<div class="solution-box" data-markdown="1">
+<p><strong>Solution:</strong></p>
+<p>Let <span class="math inline">\(E\)</span>: engine service, <span class="math inline">\(B\)</span>: battery replacement. <span class="math inline">\(P(E) = 0.40\)</span>, <span class="math inline">\(P(B) = 0.30\)</span>, <span class="math inline">\(P(E \cap B) = 0.18\)</span>.</p>
+<p><strong>a) Battery given engine service:</strong></p>
+<p><span class="math display">\[
+P(B \mid E) = \frac{P(E \cap B)}{P(E)} = \frac{0.18}{0.40} = 0.45
+\]</span></p>
+<p><strong>b) Engine service given battery:</strong></p>
+<p><span class="math display">\[
+P(E \mid B) = \frac{P(E \cap B)}{P(B)} = \frac{0.18}{0.30} = 0.60
+\]</span></p>
+<p><strong>R Verification:</strong></p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fl">0.18</span> <span class="sc">/</span> <span class="fl">0.40</span> <span class="co"># a</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fl">0.18</span> <span class="sc">/</span> <span class="fl">0.30</span> <span class="co"># b</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="exercise-5" class="level3">
+<h3 class="anchored" data-anchor-id="exercise-5">Exercise 5</h3>
+<p>A study was conducted to investigate the relationship between students’ accommodation type and their mode of travelling to the university. The following information was collected from 200 students.</p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 34%">
-<col style="width: 12%">
-<col style="width: 18%">
-<col style="width: 18%">
-<col style="width: 15%">
-</colgroup>
+<thead>
+<tr class="header">
+<th>Accommodation type</th>
+<th>Bus</th>
+<th>Bicycle</th>
+<th>Walking</th>
+<th>Total</th>
+</tr>
+</thead>
 <tbody>
 <tr class="odd">
-<td><strong>Accommodation type</strong></td>
-<td><strong>Bus</strong></td>
-<td><strong>Bicycle</strong></td>
-<td><strong>Walking</strong></td>
-<td><strong>Total</strong></td>
-</tr>
-<tr class="even">
-<td>Hostel students</td>
+<td><strong>Hostel students</strong></td>
 <td>35</td>
 <td>25</td>
 <td>40</td>
 <td>100</td>
 </tr>
-<tr class="odd">
-<td>Home students</td>
+<tr class="even">
+<td><strong>Home students</strong></td>
 <td>50</td>
 <td>20</td>
 <td>30</td>
 <td>100</td>
 </tr>
-<tr class="even">
-<td>Total</td>
+<tr class="odd">
+<td><strong>Total</strong></td>
 <td>85</td>
 <td>45</td>
 <td>70</td>
@@ -499,8 +885,35 @@ ul.task-list li input[type="checkbox"] {
 <li>Travels by bus.</li>
 <li>Is a home student and travels by bicycle.</li>
 <li>Travels by walking, given that the student lives in a hostel.</li>
-</ol></li>
-<li><p>A study was conducted to examine the relationship between students’ physical activity levels and their blood pressure conditions. The following data were collected from 180 individuals.</p>
+</ol>
+<div class="solution-box" data-markdown="1">
+<p><strong>Solution:</strong></p>
+<p><strong>a) Hostel student:</strong></p>
+<p><span class="math display">\[
+P(\text{Hostel}) = \frac{100}{200} = 0.50
+\]</span></p>
+<p><strong>b) Travels by bus:</strong></p>
+<p><span class="math display">\[
+P(\text{Bus}) = \frac{85}{200} = 0.425
+\]</span></p>
+<p><strong>c) Home student and travels by bicycle:</strong></p>
+<p><span class="math display">\[
+P(\text{Home} \cap \text{Bicycle}) = \frac{20}{200} = 0.10
+\]</span></p>
+<p><strong>d) Walking given hostel:</strong></p>
+<p><span class="math display">\[
+P(\text{Walking} \mid \text{Hostel}) = \frac{40}{100} = 0.40
+\]</span></p>
+<p><strong>R Verification:</strong></p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="dv">100</span> <span class="sc">/</span> <span class="dv">200</span> <span class="co"># a</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="dv">85</span> <span class="sc">/</span> <span class="dv">200</span>  <span class="co"># b</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="dv">20</span> <span class="sc">/</span> <span class="dv">200</span>  <span class="co"># c</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="dv">40</span> <span class="sc">/</span> <span class="dv">100</span>  <span class="co"># d</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="exercise-6" class="level3">
+<h3 class="anchored" data-anchor-id="exercise-6">Exercise 6</h3>
+<p>A study was conducted to examine the relationship between students’ physical activity levels and their blood pressure conditions. The following data were collected from 180 individuals.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 20%">
@@ -520,40 +933,54 @@ ul.task-list li input[type="checkbox"] {
 </thead>
 <tbody>
 <tr class="odd">
-<td>High blood pressure (H)</td>
+<td><strong>High blood pressure (H)</strong></td>
 <td>30</td>
 <td>25</td>
 <td>15</td>
 <td>70</td>
 </tr>
 <tr class="even">
-<td>Normal blood pressure (NH)</td>
+<td><strong>Normal blood pressure (NH)</strong></td>
 <td>20</td>
 <td>40</td>
 <td>50</td>
 <td>110</td>
 </tr>
 <tr class="odd">
-<td>Total</td>
+<td><strong>Total</strong></td>
 <td>50</td>
 <td>65</td>
 <td>65</td>
-<td>80</td>
+<td>180</td>
 </tr>
 </tbody>
 </table>
-<p>Here, H represents high blood pressure and NH represents normal blood pressure. If one individual is selected at random, find the probability that the person is:</p>
-<p>a.Experiencing high blood pressure, given that the person has a high level of physical activity.</p>
-<p>b. Having a low level of physical activity, given that the person has normal blood pressure.</p></li>
+<p>Here, <span class="math inline">\(H\)</span> represents high blood pressure and <span class="math inline">\(NH\)</span> represents normal blood pressure. If one individual is selected at random, find the probability that the person is:</p>
+<ol type="a">
+<li>Experiencing high blood pressure, given that the person has a high level of physical activity.</li>
+<li>Having a low level of physical activity, given that the person has normal blood pressure.</li>
 </ol>
-<!-- ## Perform -->
-<!-- ⌨️ [Lab 0 - Meet + greet](/labs/lab-0.html) -->
-<p><br><br></p>
-<div style="font-size: 0.875em;">
-<p>Back to <a href=".." title="Course schedule">course schedule</a> ⏎</p>
+<div class="solution-box" data-markdown="1">
+<p><strong>Solution:</strong></p>
+<p><em>Note: the grand total in the original table was printed as 80; it should be</em> <span class="math inline">\(50 + 65 + 65 = 70 + 110 = 180\)</span>.</p>
+<p><strong>a)</strong> <span class="math inline">\(P(H \mid \text{High activity})\)</span><strong>:</strong></p>
+<p><span class="math display">\[
+P(H \mid \text{High activity}) = \frac{15}{65} = \frac{3}{13} \approx 0.2308
+\]</span></p>
+<p><strong>b)</strong> <span class="math inline">\(P(\text{Low activity} \mid NH)\)</span><strong>:</strong></p>
+<p><span class="math display">\[
+P(\text{Low activity} \mid NH) = \frac{20}{110} = \frac{2}{11} \approx 0.1818
+\]</span></p>
+<p><strong>R Verification:</strong></p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="dv">15</span> <span class="sc">/</span> <span class="dv">65</span>  <span class="co"># a</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="dv">20</span> <span class="sc">/</span> <span class="dv">110</span> <span class="co"># b</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
+<p>Back to <a href="..">course schedule</a> ⏎</p>
+<p>R Verification:</p>
+<p>r 15 / 65 # a 20 / 110 # b</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
