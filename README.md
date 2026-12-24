@@ -74,7 +74,7 @@ MC3020_E25/
 ### Lecture Materials
 
 | Lecture  | PDF Notes |
-| :--- | :--- | :--- |
+| :--- | :--- |
 | **Lecture 1** | [Lect_1_E25.pdf](Lect_1_E25.pdf) |
 | **Lecture 2** | [Lect_2_E25.pdf](Lect_2_E25.pdf) |
 | **Lecture 3** | [Lect_3_E25.pdf](Lect_3_E25.pdf) |
