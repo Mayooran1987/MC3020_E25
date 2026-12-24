@@ -73,15 +73,15 @@ MC3020_E25/
 
 ### Lecture Materials
 
-| Lecture | Slides | PDF Notes |
+| Lecture  | PDF Notes |
 | :--- | :--- | :--- |
-| **Lecture 1** | [Lect_1.pptx](Lect_1.pptx) | [Lect_1_E25.pdf](Lect_1_E25.pdf) |
-| **Lecture 2** | [Lect_2.pptx](Lect_2.pptx) | [Lect_2_E25.pdf](Lect_2_E25.pdf) |
-| **Lecture 3** | [Lect_3.pptx](Lect_3.pptx) | [Lect_3_E25.pdf](Lect_3_E25.pdf) |
-| **Lecture 4** | [Lect_4.pptx](Lect_4.pptx) | — |
-| **Lecture 5** | [Lect_5.pptx](Lect_5.pptx) | — |
-| **Lecture 6** | [Lect_6.pptx](Lect_6.pptx) | — |
-| **Lecture 7** | [Lect_7.pptx](Lect_7.pptx) | — |
+| **Lecture 1** | [Lect_1_E25.pdf](Lect_1_E25.pdf) |
+| **Lecture 2** | [Lect_2_E25.pdf](Lect_2_E25.pdf) |
+| **Lecture 3** | [Lect_3_E25.pdf](Lect_3_E25.pdf) |
+| **Lecture 4** | — |
+| **Lecture 5** | — |
+| **Lecture 6** | — |
+| **Lecture 7** | — |
 
 ### Assignments
 - [Assignment 1](Assign_1_MC3020_E24.pdf)
